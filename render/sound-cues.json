@@ -1,0 +1,332 @@
+[
+  {
+    "time": 0.12,
+    "type": "title",
+    "gain": 0.7
+  },
+  {
+    "time": 2.15,
+    "type": "tick",
+    "gain": 0.12825
+  },
+  {
+    "time": 2.65,
+    "type": "tick",
+    "gain": 0.15575
+  },
+  {
+    "time": 3.12,
+    "type": "tick",
+    "gain": 0.1816
+  },
+  {
+    "time": 3.52,
+    "type": "tick",
+    "gain": 0.2036
+  },
+  {
+    "time": 3.88,
+    "type": "tick",
+    "gain": 0.2234
+  },
+  {
+    "time": 4.18,
+    "type": "tick",
+    "gain": 0.23989999999999997
+  },
+  {
+    "time": 4.4,
+    "type": "tick",
+    "gain": 0.252
+  },
+  {
+    "time": 4.62,
+    "type": "move",
+    "gain": 0.6
+  },
+  {
+    "time": 9.265,
+    "type": "title",
+    "gain": 0.65
+  },
+  {
+    "time": 9.385,
+    "type": "title",
+    "gain": 0.35
+  },
+  {
+    "time": 14.565,
+    "type": "title",
+    "gain": 0.65
+  },
+  {
+    "time": 14.685,
+    "type": "title",
+    "gain": 0.35
+  },
+  {
+    "time": 14.805,
+    "type": "title",
+    "gain": 0.35
+  },
+  {
+    "time": 20.45,
+    "type": "move",
+    "gain": 0.6
+  },
+  {
+    "time": 20.465,
+    "type": "title",
+    "gain": 0.65
+  },
+  {
+    "time": 20.585,
+    "type": "title",
+    "gain": 0.35
+  },
+  {
+    "time": 21.61,
+    "type": "tick",
+    "gain": 0.32
+  },
+  {
+    "time": 21.79,
+    "type": "tick",
+    "gain": 0.32
+  },
+  {
+    "time": 24.48,
+    "type": "move",
+    "gain": 0.6
+  },
+  {
+    "time": 25.9,
+    "type": "message",
+    "gain": 0.35
+  },
+  {
+    "time": 26.255,
+    "type": "send",
+    "gain": 0.85
+  },
+  {
+    "time": 26.88,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 27.08,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 27.28,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 27.655,
+    "type": "message",
+    "gain": 0.85
+  },
+  {
+    "time": 31.855,
+    "type": "send",
+    "gain": 0.85
+  },
+  {
+    "time": 33.665,
+    "type": "title",
+    "gain": 0.65
+  },
+  {
+    "time": 33.785,
+    "type": "title",
+    "gain": 0.35
+  },
+  {
+    "time": 37.28,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 37.48,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 37.68,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 37.955,
+    "type": "message",
+    "gain": 0.85
+  },
+  {
+    "time": 38.15,
+    "type": "success",
+    "gain": 0.55
+  },
+  {
+    "time": 41.055,
+    "type": "send",
+    "gain": 0.85
+  },
+  {
+    "time": 43.48,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 43.68,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 43.88,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 44.255,
+    "type": "message",
+    "gain": 0.85
+  },
+  {
+    "time": 47.2,
+    "type": "move",
+    "gain": 0.6
+  },
+  {
+    "time": 47.46,
+    "type": "title",
+    "gain": 0.55
+  },
+  {
+    "time": 48.055,
+    "type": "message",
+    "gain": 0.85
+  },
+  {
+    "time": 50.6,
+    "type": "move",
+    "gain": 0.6
+  },
+  {
+    "time": 50.86,
+    "type": "title",
+    "gain": 0.55
+  },
+  {
+    "time": 51.455,
+    "type": "message",
+    "gain": 0.85
+  },
+  {
+    "time": 51.69,
+    "type": "tick",
+    "gain": 0.31
+  },
+  {
+    "time": 51.87,
+    "type": "tick",
+    "gain": 0.31
+  },
+  {
+    "time": 52.05,
+    "type": "tick",
+    "gain": 0.31
+  },
+  {
+    "time": 52.23,
+    "type": "tick",
+    "gain": 0.31
+  },
+  {
+    "time": 52.41,
+    "type": "tick",
+    "gain": 0.31
+  },
+  {
+    "time": 54.2,
+    "type": "move",
+    "gain": 0.6
+  },
+  {
+    "time": 54.46,
+    "type": "title",
+    "gain": 0.55
+  },
+  {
+    "time": 55.055,
+    "type": "message",
+    "gain": 0.85
+  },
+  {
+    "time": 55.25,
+    "type": "success",
+    "gain": 0.55
+  },
+  {
+    "time": 58.255,
+    "type": "send",
+    "gain": 0.85
+  },
+  {
+    "time": 59.48,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 59.68,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 59.88,
+    "type": "tick",
+    "gain": 0.19
+  },
+  {
+    "time": 60.455,
+    "type": "message",
+    "gain": 0.85
+  },
+  {
+    "time": 60.72,
+    "type": "success",
+    "gain": 0.55
+  },
+  {
+    "time": 68.465,
+    "type": "title",
+    "gain": 0.65
+  },
+  {
+    "time": 68.585,
+    "type": "title",
+    "gain": 0.35
+  },
+  {
+    "time": 72.13,
+    "type": "title",
+    "gain": 0.65
+  },
+  {
+    "time": 72.51,
+    "type": "move",
+    "gain": 0.6
+  },
+  {
+    "time": 73.4,
+    "type": "message",
+    "gain": 0.65
+  },
+  {
+    "time": 73.92,
+    "type": "success",
+    "gain": 0.65
+  }
+]

@@ -1,0 +1,22 @@
+# Installed dependencies and local caches
+node_modules/
+.cache/
+__pycache__/
+*.py[cod]
+
+# Generated video, audio, frames and visual checks
+/Mayora-*.mp4
+/render/*.wav
+/render/frames/
+/render/sales-frames/
+/render/qa/
+
+# Local system metadata and logs
+.DS_Store
+/.thumbnail
+*.log
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
