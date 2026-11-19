@@ -8,10 +8,10 @@ const {openFilm,root} = require('./browser.cjs');
   if(!Number.isFinite(fps)||fps<=0||!Number.isFinite(duration)||duration<=0||duration>55)throw Error('Invalid FPS or DURATION');
   const preview=process.env.PREVIEW;
   const output=path.resolve(root,process.env.OUTPUT||'Mayora-Sales-Demo-55s-Camera-v4.mp4');
-  const qa=path.join(__dirname,'qa');fs.mkdirSync(qa,{recursive:true});
+  const qa=process.env.QA_DIR?path.resolve(root,process.env.QA_DIR):path.join(__dirname,'qa');fs.mkdirSync(qa,{recursive:true});
   const pixelRatio=Number(process.env.PIXEL_RATIO||(preview?1:2));
   if(!Number.isFinite(pixelRatio)||pixelRatio<1||pixelRatio>3)throw Error('Invalid PIXEL_RATIO');
-  const film=await openFilm({pixelRatio});let encoder;
+  const film=await openFilm({pixelRatio,entry:process.env.FILM_ENTRY||"Mayora Intro.html"});let encoder;
   try {
     if(!preview){
       // Reuse the accepted soundtrack byte-for-byte; exporting motion never rebuilds music.

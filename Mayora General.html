@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mayora — Presentación general</title>
+<link rel="icon" href="data:,"/>
+
+
+
+<style>@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(render/vendor/inter-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(render/vendor/inter-1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(render/vendor/inter-2.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(render/vendor/inter-3.ttf) format('truetype');
+}
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: #0a0a0a; overflow: hidden; }
+  #root { position: fixed; inset: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  /* render mode (?render=1): hide scrubber chrome + shadow for a clean 1920×1080 capture */
+  html[data-render="1"] { background: #FAFAF7; }
+  html[data-render="1"] svg[viewBox="0 0 1000 1000"], html[data-render="1"] [data-playback-bar] { display: none !important; }
+</style>
+<link rel="stylesheet" href="film.css"/>
+<link rel="stylesheet" href="general.css"/>
+</head>
+<body>
+<div id="root"></div>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#FAFAF7" />
+    <g fill="#272B00" transform="translate(29,30)">
+      <path d="M0 0 L8 0 L21 13 L34 0 L42 0 L42 8 L21 29 L0 8 Z" />
+      <path d="M3 22 L11 22 L21 32 L31 22 L39 22 L39 30 L21 50 L3 30 Z" />
+    </g>
+  </svg>
+</template>
+
+<script src="render/vendor/dependency-0.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="render/vendor/dependency-1.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="render/vendor/dependency-2.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="render/vendor/gsap.min.js"></script>
+<script src="render/vendor/MotionPathPlugin.min.js"></script>
+<script type="text/babel" src="playback.jsx"></script>
+<script type="text/babel" src="chevron.jsx"></script>
+<script type="text/babel" src="chat.jsx"></script>
+<script type="text/babel" src="general-scenes.jsx"></script>
+<script type="text/babel" src="intro.jsx"></script>
+<script type="text/babel" src="general-motion.jsx"></script>
+<script type="text/babel" src="general-app.jsx"></script>
+</body>
+</html>

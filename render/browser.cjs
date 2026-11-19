@@ -4,7 +4,7 @@ const path = require('node:path');
 const http = require('node:http');
 const puppeteer = require('puppeteer');
 const root = path.resolve(__dirname, '..');
-async function openFilm({pixelRatio=1}={}) {
+async function openFilm({pixelRatio=1,entry="Mayora Intro.html"}={}) {
   const errors = [];
   const server = http.createServer((req, res) => {
     const file = path.resolve(root, '.' + decodeURIComponent(req.url.split('?')[0]));
@@ -25,7 +25,7 @@ async function openFilm({pixelRatio=1}={}) {
       if(message.type()==='error' || message.type()==='warn' && /GSAP|Invalid property/.test(message.text())) errors.push(message.text());
     });
     await page.setViewport({width:1920,height:1124,deviceScaleFactor:pixelRatio});
-    await page.goto(`http://127.0.0.1:${server.address().port}/Mayora%20Intro.html?render=1`, {waitUntil:'domcontentloaded',timeout:60000});
+    await page.goto(`http://127.0.0.1:${server.address().port}/${encodeURIComponent(entry)}?render=1`, {waitUntil:'domcontentloaded',timeout:60000});
     await page.waitForFunction('typeof window.__renderFrame === "function"', {timeout:60000});
     if(errors.length) throw new Error(errors.join('\n'));
     return {page,errors,close:async()=>{await browser.close();server.close();}};

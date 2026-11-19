@@ -12,7 +12,11 @@
     "sales:preview": "PREVIEW=1 node render-sales.cjs",
     "sales:audio": "cd .. && python3 render/build-short-score.py",
     "sales:render": "npm run sales:audio && node render-sales.cjs",
-    "sales:check": "node check-motion.cjs"
+    "sales:check": "node check-motion.cjs",
+    "general:preview": "PREVIEW=1 node render-general.cjs",
+    "general:audio": "cd .. && python3 render/build-general-score.py",
+    "general:check": "node check-general.cjs",
+    "general:render": "npm run general:audio && node render-general.cjs"
   },
   "dependencies": {
     "gsap": "3.15.1",
