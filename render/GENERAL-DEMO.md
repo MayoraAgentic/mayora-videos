@@ -60,31 +60,27 @@ or `SOUND_MOTION=1 npm run general:preview`.
 
 ## Approved Stable Audio mix
 
-The approved soundtrack is **Mayora Cut Sync**, generated with Stable Audio 3
-as a 55-second instrumental electro-funk track in A minor at 116 BPM. The prompt
-uses a continuous bass groove and one motif. The mix follows these GSAP cues
-with gradual gain changes and a short ending fade.
+The approved cut uses one complete 55-second instrumental electro-funk take
+generated locally on Apple Silicon with Stable Audio 3 Small-Music (MLX,
+`sm-music` and `same-s`). The selected take uses seed 170 and the default
+8 steps at upstream revision `790793b89ddceea612be9ce42ff6830d18f6fa57`.
+Its musical accent lands near 16.7 s, between the Mayora introduction and
+agent preparation. The WAV is used in full at its original speed.
 
-| Time | Cue |
-| --- | --- |
-| 10.95 s | Mayora logo, bring in the motif over the same bass |
-| 16.95 s | Agent preparation, lift the arrangement |
-| 23.20 s | WhatsApp connection, simplify the accompaniment |
-| 27.95 s | Chat, reduce the musical intensity |
-| 40.65 s | Quote request, restore the groove |
-| 48.90 s | Closing title, resolve by 55 s |
+- Local WAV: `output/music/sa3-mlx/Mayora-MLX-55s-Seed170.wav`
+- Local MP4: `output/Mayora-General-55s-Stable-Audio-MLX.mp4`
 
-The edited WAV is `output/music/Mayora-Stable-Audio-Cut-Sync-55s.wav`. The
-approved MP4 is `output/Mayora-General-55s-Stable-Audio-Cut-Sync.mp4`. Both are
-local delivery files. Stable Audio arranges the track from the prompt, and the
-edited WAV preserves the gain changes aligned to the video.
+Generation prompt:
 
-To rebuild the approved cut, place the edited WAV at that path and run from the
-repository root:
+> 55-second continuous instrumental electro-funk product demo. Warm syncopated bass guitar, dry kick, electric piano, playful synth motif in A minor, coherent modern production. For the first sixteen and a half seconds the funk groove is sparse, with bass, light drums and muted keys. At precisely 16.7 seconds the first full-band downbeat opens into a faster, much more energetic funk groove with bright chords and a punchy drum fill; retain the bass tone and motif. Around 28 seconds reduce the tempo and strip down to a sparse pocket for a conversation, then build again at 41 and resolve at 55. No vocals or effects.
+
+To assemble the cut from the original WAV and the experimental picture, run
+from the repository root. If the picture export is missing, first run
+`npm --prefix render run general:experiment`.
 
 ```sh
-SOUND_MOTION=1 \
-SOURCE_AUDIO=output/music/Mayora-Stable-Audio-Cut-Sync-55s.wav \
-OUTPUT=output/Mayora-General-55s-Stable-Audio-Cut-Sync-review.mp4 \
-node render/render-general.cjs
+ffmpeg -n -i output/Mayora-General-55s-Sound-Motion-v3.mp4 \
+  -i output/music/sa3-mlx/Mayora-MLX-55s-Seed170.wav \
+  -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -movflags +faststart \
+  output/Mayora-General-55s-Stable-Audio-MLX.mp4
 ```
