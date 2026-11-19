@@ -106,3 +106,32 @@
 .g-closing-copy p {font-size:31px;color:#D3D8BF;letter-spacing:-.7px}
 .g-closing-cta {margin-top:48px;background:var(--paper);color:var(--olive);padding:25px 30px;border-radius:18px;width:890px;font-size:31px;display:flex;justify-content:space-between;align-items:center;letter-spacing:-.7px}
 .g-closing-signature {position:absolute;left:120px;bottom:70px;font-size:22px;color:#BBC29E;letter-spacing:-.4px}
+
+.g-opening-blank {
+  position:absolute;
+  inset:0;
+  z-index:100;
+  background:#fff;
+  pointer-events:none;
+}
+
+/* Supporting planes sit behind the product UI in the experimental opening. */
+.g-film-experiment .g-problem::before {
+  content:"";
+  position:absolute;
+  opacity:var(--backplate-opacity, 0);
+  inset:264px 99px 236px 959px;
+  border:1px solid rgba(39,44,1,.13);
+  border-radius:46px;
+  background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.14));
+  box-shadow:0 20px 70px rgba(48,57,13,.06);
+  pointer-events:none;
+}
+.g-film-experiment [data-problem="repeat"]::before {
+  inset:279px 1007px 243px 138px;
+}
+.g-film-experiment [data-problem="repeat"] .g-title {left:1060px;top:282px}
+.g-film-experiment [data-problem="repeat"] .g-repeat-stack {left:175px}
+.g-film-experiment [data-problem="lost"]::before {
+  inset:287px 134px 185px 1010px;
+}

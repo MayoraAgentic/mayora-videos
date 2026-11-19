@@ -15,6 +15,6 @@ function GeneralFilm(){
     });
     return()=>{cancelled=true;if(unregister)unregister();if(ctx)ctx.revert();};
   },[registerTimeline]);
-  return <div id="film-root" className="g-film" ref={root} style={{position:'absolute',inset:0,background:PAPER,overflow:'hidden'}}><div data-camera-world style={{position:'absolute',inset:0,transformOrigin:'0 0'}}><Brand/><GeneralProblems/><GeneralSolution/><GeneralKnowledge/><GeneralConnection/><GeneralExample/><GeneralOutcome/><GeneralRequest/></div><GeneralClosing/></div>;
+  return <div id="film-root" className={GENERAL_EXPERIMENT ? "g-film g-film-experiment" : "g-film"} ref={root} style={{position:'absolute',inset:0,background:PAPER,overflow:'hidden'}}><div data-camera-world style={{position:'absolute',inset:0,transformOrigin:'0 0'}}><Brand/><GeneralProblems/><GeneralSolution/><GeneralKnowledge/><GeneralConnection/><GeneralExample/><GeneralOutcome/><GeneralRequest/></div><GeneralClosing/>{GENERAL_EXPERIMENT && <div className="g-opening-blank" data-opening-blank aria-hidden="true"/>}</div>;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<Stage width={1920} height={1080} duration={55} persistKey="mayora-general"><GeneralFilm/></Stage>);

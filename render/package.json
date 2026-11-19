@@ -16,7 +16,8 @@
     "general:preview": "PREVIEW=1 node render-general.cjs",
     "general:audio": "cd .. && python3 render/build-general-score.py",
     "general:check": "node check-general.cjs",
-    "general:render": "npm run general:audio && node render-general.cjs"
+    "general:render": "npm run general:audio && node render-general.cjs",
+    "general:experiment": "python3 build-sound-motion-score.py && SOUND_MOTION=1 node render-general.cjs"
   },
   "dependencies": {
     "gsap": "3.15.1",

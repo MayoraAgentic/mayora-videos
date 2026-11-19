@@ -45,3 +45,46 @@ Preview PNGs are separate under `render/qa/general/`.
 The shared browser helper accepts an optional entry point. The sales renderer's
 optional `FILM_ENTRY` and `QA_DIR` parameters allow reuse without changing its default
 sales composition. The general wrapper sets its own entry, audio, output and QA folder.
+
+## Sound and motion experiment
+
+From `render/`, run `npm run general:experiment`. This opt-in cut exports to
+`output/Mayora-General-55s-Sound-Motion-v3.mp4` and leaves the standard export
+path available. The Python score follows the opening, introduction, agent setup,
+connection, chat, handoff and closing with different musical arrangements. The experimental mix contains only the
+musical score. The first frame is white. The camera holds a fixed wide shot for
+the three opening problems as the backgrounds and card layouts change.
+
+To check or preview the experimental cut, run `SOUND_MOTION=1 npm run general:check`
+or `SOUND_MOTION=1 npm run general:preview`.
+
+## Approved Stable Audio mix
+
+The approved soundtrack is **Mayora Cut Sync**, generated with Stable Audio 3
+as a 55-second instrumental electro-funk track in A minor at 116 BPM. The prompt
+uses a continuous bass groove and one motif. The mix follows these GSAP cues
+with gradual gain changes and a short ending fade.
+
+| Time | Cue |
+| --- | --- |
+| 10.95 s | Mayora logo, bring in the motif over the same bass |
+| 16.95 s | Agent preparation, lift the arrangement |
+| 23.20 s | WhatsApp connection, simplify the accompaniment |
+| 27.95 s | Chat, reduce the musical intensity |
+| 40.65 s | Quote request, restore the groove |
+| 48.90 s | Closing title, resolve by 55 s |
+
+The edited WAV is `output/music/Mayora-Stable-Audio-Cut-Sync-55s.wav`. The
+approved MP4 is `output/Mayora-General-55s-Stable-Audio-Cut-Sync.mp4`. Both are
+local delivery files. Stable Audio arranges the track from the prompt, and the
+edited WAV preserves the gain changes aligned to the video.
+
+To rebuild the approved cut, place the edited WAV at that path and run from the
+repository root:
+
+```sh
+SOUND_MOTION=1 \
+SOURCE_AUDIO=output/music/Mayora-Stable-Audio-Cut-Sync-55s.wav \
+OUTPUT=output/Mayora-General-55s-Stable-Audio-Cut-Sync-review.mp4 \
+node render/render-general.cjs
+```

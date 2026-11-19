@@ -48,7 +48,7 @@ function Stage({ width=1920, height=1080, duration=90, background='#FAFAF7',
   React.useEffect(() => {
     if (renderMode) document.documentElement.dataset.render='1';
     const el=stageRef.current;
-    const measure=()=>setScale(Math.max(.05, Math.min(el.clientWidth/width,(el.clientHeight-44)/height)));
+    const measure=()=>setScale(Math.max(.05, Math.min(el.clientWidth/width,(el.clientHeight-(renderMode ? 0 : 44))/height)));
     measure(); const ro=new ResizeObserver(measure); ro.observe(el);
     return ()=>ro.disconnect();
   }, [width,height,renderMode]);
@@ -69,12 +69,12 @@ function Stage({ width=1920, height=1080, duration=90, background='#FAFAF7',
   const value=React.useMemo(()=>({time,duration,playing,setTime,setPlaying,registerTimeline}),
     [time,duration,playing,setTime,registerTimeline]);
   return <div ref={stageRef} style={{position:'absolute',inset:0,display:'flex',flexDirection:'column',alignItems:'center',background:'#0a0a0a',fontFamily:'Inter,system-ui,sans-serif'}}>
-    <div style={{flex:1,width:'100%',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden',minHeight:0}}>
+    <div style={{flex:1,width:'100%',display:'flex',alignItems:renderMode ? 'flex-start' : 'center',justifyContent:'center',overflow:'hidden',minHeight:0}}>
       <div style={{width,height,background,position:'relative',transform:`scale(${scale})`,transformOrigin:'center',flexShrink:0,overflow:'hidden'}}>
         <TimelineContext.Provider value={value}>{children}</TimelineContext.Provider>
       </div>
     </div>
-    <PlaybackBar time={time} duration={duration} playing={playing} onPlayPause={()=>setPlaying(v=>!v)} onReset={()=>setTime(0)} onSeek={setTime} onHover={()=>{}} />
+    {!renderMode && <PlaybackBar time={time} duration={duration} playing={playing} onPlayPause={()=>setPlaying(v=>!v)} onReset={()=>setTime(0)} onSeek={setTime} onHover={()=>{}} />}
   </div>;
 }
 

@@ -1,7 +1,8 @@
 const assert=require('node:assert/strict');
 const {openFilm}=require('./browser.cjs');
 (async()=>{
-  const film=await openFilm({entry:'Mayora General.html'}),{page}=film;
+  const soundMotion=process.env.SOUND_MOTION==='1';
+  const film=await openFilm({entry:'Mayora General.html',soundMotion}),{page}=film;
   const seek=t=>page.evaluate(t=>window.__renderFrame(t),t);
   const visible=selector=>page.$eval(selector,el=>{
     let opacity=1;for(let p=el;p;p=p.parentElement){const s=getComputedStyle(p);if(s.visibility==='hidden')return false;opacity*=Number(s.opacity);}return opacity>.99;
@@ -18,6 +19,23 @@ const {openFilm}=require('./browser.cjs');
     assert.equal(info.duration,55);assert.equal(info.engine,'GSAP');assert.equal(Object.keys(info.labels).length,7);
     for(const [t,selector] of [[2.4,'[data-wait-state]'],[5.7,'[data-problem="repeat"]'],[9.1,'[data-missing]'],[14.8,'[data-solution-description]'],[22.3,'[data-g-approval]'],[26.9,'[data-g-connected]'],[42.3,'[data-g-team]'],[46.5,'[data-g-check]'],[52,'[data-g-cta]']]){
       await seek(t);assert(await visible(selector),`${selector} not readable at ${t}s`);
+    }
+    if(soundMotion){
+      for(const [t,beat] of [[2.4,'wait'],[5.7,'repeat'],[9.1,'lost']]){
+        await seek(t);
+        const title=`[data-problem="${beat}"] .g-title`;
+        const bounds=await rect(title);
+        assert(await visible(title) && bounds.x>=0 && bounds.right<=1920, `Opening title clipped at ${t}s`);
+      }
+      const cameraIsStatic=await page.evaluate(()=>{
+        const world=document.querySelector('[data-camera-world]');
+        for(let frame=0;frame<=11.2*60;frame++){
+          window.__renderFrame(frame/60);
+          if(!new DOMMatrix(getComputedStyle(world).transform).isIdentity)return false;
+        }
+        return true;
+      });
+      assert(cameraIsStatic,'Camera moves during the opening problem scenes');
     }
     for(const [t,selector] of [[19.8,'[data-g-agent]'],[40.3,'[data-g-request]']]){await seek(t);assert.equal(await opacity(selector),0,`Premature destination: ${selector}`);}
     await seek(22.3);const agent=await rect('[data-g-agent]'),ready=await rect('[data-g-ready]');assert(Math.abs(agent.cx-ready.cx)<.1,'Ready badge is not centered');
