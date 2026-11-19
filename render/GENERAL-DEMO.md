@@ -35,7 +35,10 @@ npm run general:check
 npm run general:render
 ```
 
-Output: `Mayora-General-Demo-55s-v1.mp4`, 1920×1080, 60 fps, H.264/AAC.
+Output: `Mayora-General-Demo-55s-v2.mp4`, 1920×1080, 60 fps, H.264/AAC.
+The standard render regenerates the soundtrack from Python source. To copy AAC
+from an approved local export, pass `SOURCE_AUDIO` with its path when running
+`node render/render-general.cjs` from the project root.
 The renderer captures at 2× pixel density and downsamples with Lanczos.
 Preview PNGs are separate under `render/qa/general/`.
 

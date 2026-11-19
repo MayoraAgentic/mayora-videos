@@ -14,7 +14,8 @@ const {openFilm,root} = require('./browser.cjs');
   const film=await openFilm({pixelRatio,entry:process.env.FILM_ENTRY||"Mayora Intro.html"});let encoder;
   try {
     if(!preview){
-      // Reuse the accepted soundtrack byte-for-byte; exporting motion never rebuilds music.
+      fs.mkdirSync(path.dirname(output),{recursive:true});
+      // Copy AAC directly when using an approved MP4 as the audio source.
       const accepted=path.join(root,'Mayora-Sales-Demo-groove.mp4');
       const shortScore=path.join(__dirname,'short-score.wav');
       const audio=process.env.SOURCE_AUDIO?path.resolve(root,process.env.SOURCE_AUDIO):fs.existsSync(shortScore)?shortScore:fs.existsSync(accepted)?accepted:path.join(__dirname,'sales-score.wav');

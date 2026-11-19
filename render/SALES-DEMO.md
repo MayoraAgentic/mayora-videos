@@ -88,8 +88,7 @@ request remain hidden until the destination framing is established.
 To export the timing pass without replacing the original video or score:
 
 ```sh
-python3 render/build-short-score.py render/short-score-camera-v2.wav
-SOURCE_AUDIO=Mayora-Sales-Demo-55s-Camera-v2.mp4 node render/render-sales.cjs
+OUTPUT=output/Mayora-Sales-Demo-55s-next.mp4 npm --prefix render run sales:render
 ```
 
 The activation scene (22–28s) uses a fixed wide shot. Both connection statuses

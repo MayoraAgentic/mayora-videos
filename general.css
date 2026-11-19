@@ -60,7 +60,7 @@
 .g-connection-state {position:absolute;left:0;right:0;width:max-content;margin-inline:auto;top:790px;display:flex;align-items:center;justify-content:center;gap:16px;padding:17px 28px;color:var(--muted);font-size:26px;white-space:nowrap}
 .g-connection-state>span:not(.live-dot) {letter-spacing:4px}
 .g-connected {background:#EAF0D2;border-radius:99px;color:var(--olive)}
-.g-example-caption {position:absolute;left:120px;top:180px}
+.g-example-caption {position:absolute;left:1070px;top:450px;max-width:640px}
 .g-example-caption h2 {font-size:49px;font-weight:500;letter-spacing:-1.8px;color:var(--olive);margin-top:16px}
 .g-phone {position:absolute;left:120px;top:315px;width:850px;height:670px}
 .g-phone-bar {height:90px;padding:20px 28px;display:flex;align-items:center;gap:19px;border-bottom:1px solid var(--line)}

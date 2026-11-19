@@ -1,11 +1,11 @@
 // Explicit cue times keep camera arrivals, reveals and sound accents aligned.
-const GENERAL_CUES=Object.freeze({documents:[17.3,17.75,18.2],agent:20.1,ready:21.1,approval:21.75,connecting:24.2,connected:26.25,ticket:40.65,team:41.65,closing:48.9});
+const GENERAL_CUES=Object.freeze({documents:[17.3,17.75,18.2],agent:20.1,ready:21.1,approval:21.4,connecting:24.2,connected:26.25,ticket:40.65,team:41.65,closing:48.9});
 const GENERAL_SHOTS=Object.freeze([
   {at:17.5,duration:.9,cx:720,cy:570,zoom:1.14},
   {at:19,duration:1.1,cx:1280,cy:595,zoom:1.15},
   {at:22.45,duration:.8,cx:960,cy:540,zoom:1},
   {at:31.6,duration:1,cx:590,cy:610,zoom:1.14},
-  {at:39.65,duration:1,cx:1250,cy:600,zoom:1.14},
+  {at:39.95,duration:.7,cx:1250,cy:600,zoom:1.14},
   {at:42.6,duration:.9,cx:960,cy:540,zoom:1},
 ]);
 function createGeneralCamera(world){
@@ -34,7 +34,6 @@ function createGeneralTimeline(root){
     const selector=`[data-problem="${name}"]`;
     tl.set(q(selector),{autoAlpha:1},start);
     enter(`${selector} .g-title`,start+.12,{y:30},.65);
-    enter(`${selector} [data-animate]`,start+.65,{y:12},.55);
     tl.to(q(selector),{autoAlpha:0,y:-22,duration:.32,ease:'power2.in'},end-.32);
   });
   enter('[data-problem-ui]',.35,{x:70},.7);
@@ -46,7 +45,7 @@ function createGeneralTimeline(root){
   });
   enter('[data-interest]',7.45,{x:55},.65);
   enter('.g-gap',8.05,{scaleY:0},.55);
-  enter('[data-missing]',8.4,{y:22},.65);
+  enter('[data-missing]',8.3,{y:22},.45);
 
   chapter('solution',10.95,17.1);
   enter('[data-solution-kicker]',11.1,{y:10},.4);
@@ -72,7 +71,7 @@ function createGeneralTimeline(root){
     tl.to(path,{strokeDashoffset:0,duration:.55,ease:'power2.inOut'},20.2+i*.16);
   });
   enter('[data-g-ready]',GENERAL_CUES.ready,{y:10},.45);
-  enter('[data-g-approval]',GENERAL_CUES.approval,{y:12},.5);
+  enter('[data-g-approval]',GENERAL_CUES.approval,{y:12},.35);
 
   chapter('connection',23.2,28.25);
   enter('[data-g-scene="connection"] .g-title',23.3,{y:18},.6);
@@ -90,10 +89,8 @@ function createGeneralTimeline(root){
   enter('[data-example-caption]',28.05,{x:-20},.55);
   const phone=q('[data-g-phone]');gsap.set(phone,{opacity:0});
   tl.fromTo(phone,{opacity:0,y:20,clipPath:'inset(0% 0% 100% 0% round 26px)'},{opacity:1,y:0,clipPath:'inset(0% 0% 0% 0% round 26px)',duration:.7,ease:'power3.out',immediateRender:false},28.1);
-  enter('[data-example-aside]',28.4,{x:50},.65);
   GENERAL_MESSAGES.forEach(m=>enter(`[data-g-message="${m.id}"]`,m.at,m.who==='user'?{x:20}:{y:12},.42));
-  fade('[data-example-aside]',31.2,.35);
-  fade('[data-example-caption]',39.35,.3);
+  fade('[data-example-caption]',31.1,.3);
   tl.set(q('[data-g-request]'),{autoAlpha:1},GENERAL_CUES.ticket);
   enter('[data-g-ticket]',GENERAL_CUES.ticket,{y:20,scale:.98},.55);
   q('[data-g-field]').forEach((field,i)=>{
@@ -113,7 +110,7 @@ function createGeneralTimeline(root){
   fade('[data-brand]',48.85,.25);
   enter('[data-g-closing-mark]',49.3,{y:24},.75);
   q('[data-g-closing-line]').forEach((line,i)=>enter(line,49.45+i*.16,{y:18},.65));
-  enter('[data-g-cta]',50.25,{x:25},.65);
+  enter('[data-g-cta]',50.25,{x:25},.45);
   return tl;
 }
 Object.assign(window,{GENERAL_CUES,GENERAL_SHOTS,createGeneralTimeline,createGeneralCamera});

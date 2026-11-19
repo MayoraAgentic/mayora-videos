@@ -5,11 +5,17 @@ __pycache__/
 *.py[cod]
 
 # Generated video, audio, frames and visual checks
-/Mayora-*.mp4
+/*.mp4
 /render/*.wav
+/render/sound-cues.json
 /render/frames/
 /render/sales-frames/
 /render/qa/
+
+# Local deliveries, backups and raw reference material
+/output/
+/client-documents/
+/uploads/
 
 # Local system metadata and logs
 .DS_Store
