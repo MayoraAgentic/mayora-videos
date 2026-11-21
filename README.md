@@ -51,11 +51,43 @@ SILENT=1 OUTPUT=output/reel-ensayo-v01.mp4 npm --prefix render run reel:draft
    `mayora-reel-presentacion-v02-master-60fps.mp4`. El máster se captura a
    **60 fps nativos** y densidad **2×** por defecto cuando el destino lo permite.
    Reproduce el MP4 y comprueba dimensiones, duración y audio con `ffprobe`.
-5. Versiona el código y comparte el MP4 en la carpeta de entregas del equipo.
-   En la descripción del PR o la ficha de entrega registra versión, commit,
-   archivo, formato y origen de audio. Si usas Stable Audio, añade modelo,
-   revisión, prompt y semilla. Guarda también la toma elegida o mezcla aprobada
-   junto a la entrega si el equipo necesita poder reeditarla.
+5. Vincula el código, el máster y el audio según la guía de abajo.
+
+## Versiones y entregas
+
+Cada commit conserva el código y los recursos versionados en ese momento.
+Puedes volver a ese punto del historial para retomar la edición. Una entrega
+aprobada combina esa versión del código con los archivos que el equipo
+necesita para reproducirla o reeditarla.
+
+1. **Guarda el código en Git.** Registra los cambios que afectan al render
+   antes de exportar el máster. Si ya exportaste con cambios locales, registra
+   esa versión exacta del código antes de atribuirle el archivo. Para una
+   entrega aprobada puedes ponerle un tag al commit, como
+   `reel-presentacion-v02`. Comparte la rama y el tag en el remoto del equipo
+   cuando esté configurado. Un commit que solo existe en tu Mac depende de
+   esa copia local.
+2. **Guarda el video y el audio en la carpeta de entregas.** Conserva el MP4
+   aprobado y la mezcla WAV si quieres reutilizar exactamente ese sonido
+   en otro montaje. Si vas a reeditar la música y los efectos por separado,
+   guarda también la toma musical elegida. Conserva el modelo, la revisión,
+   el prompt y la semilla cuando uses música generada.
+3. **Deja una ficha junto al máster.** Registra la pieza y su versión, el
+   hash completo del commit, el tag si lo hay, los enlaces al MP4 y al
+   audio, el comando de render y el formato (resolución, fps y duración).
+   Si el equipo usa GitHub Releases, puede publicar los archivos de entrega
+   ahí con el mismo tag.
+
+Para recuperar el código de una entrega etiquetada y empezar a trabajar en ella:
+
+```sh
+git fetch --tags
+git switch -c reel-presentacion-reedicion reel-presentacion-v02
+```
+
+`git fetch --tags` aplica cuando el repositorio tiene un remoto compartido.
+Si solo tienes el hash, úsalo en lugar del tag. Para ver exactamente lo que
+se entregó, abre el MP4 guardado en la ficha.
 
 ## Qué va en Git
 
