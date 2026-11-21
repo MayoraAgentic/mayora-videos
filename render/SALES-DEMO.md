@@ -44,7 +44,7 @@ npm run sales:preview
 npm run sales:render
 ```
 
-Output: `../Mayora-Sales-Demo-55s-Camera-v4.mp4`, 1920×1080, 60 fps, H.264/AAC.
+Output: `../output/Mayora-Sales-Demo-55s-Camera-v4.mp4`, 1920×1080, 60 fps, H.264/AAC.
 Older 90-second exports remain untouched. Motion checks cover forward/backward
 seeking, seven chapters, visible and unclipped messages, request continuity,
 explicit human confirmation, closing terms, playback/pause and browser errors.

@@ -26,3 +26,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Python environment and interrupted renders
+/.venv/
+.render-*/

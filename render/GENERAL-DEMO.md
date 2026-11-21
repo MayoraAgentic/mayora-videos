@@ -35,7 +35,7 @@ npm run general:check
 npm run general:render
 ```
 
-Output: `Mayora-General-Demo-55s-v2.mp4`, 1920×1080, 60 fps, H.264/AAC.
+Output: `output/Mayora-General-Demo-55s-v2.mp4`, 1920×1080, 60 fps, H.264/AAC.
 The standard render regenerates the soundtrack from Python source. To copy AAC
 from an approved local export, pass `SOURCE_AUDIO` with its path when running
 `node render/render-general.cjs` from the project root.
@@ -83,4 +83,13 @@ ffmpeg -n -i output/Mayora-General-55s-Sound-Motion-v3.mp4 \
   -i output/music/sa3-mlx/Mayora-MLX-55s-Seed170.wav \
   -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -movflags +faststart \
   output/Mayora-General-55s-Stable-Audio-MLX.mp4
+```
+
+Para preparar la variante MLX con efectos de interfaz, desde la raíz:
+
+```sh
+python3 render/build-general-ui-mix.py --music output/music/sa3-mlx/Mayora-MLX-55s-Seed170.wav
+SOURCE_AUDIO=output/music/Mayora-MLX-UI-Mix-v3.wav \
+  OUTPUT=output/Mayora-General-55s-MLX-Efectos-UI-v4.mp4 \
+  node render/render-general.cjs
 ```

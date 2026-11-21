@@ -12,7 +12,7 @@ async function openFilm({pixelRatio=1,entry="Mayora Intro.html", soundMotion=fal
       res.writeHead(404); res.end(); return;
     }
     const ext = path.extname(file);
-    res.setHeader('Content-Type', {'.html':'text/html','.jsx':'text/javascript','.js':'text/javascript','.ttf':'font/ttf','.css':'text/css'}[ext] || 'application/octet-stream');
+    res.setHeader('Content-Type', {'.html':'text/html','.jsx':'text/javascript','.js':'text/javascript','.ttf':'font/ttf','.css':'text/css','.svg':'image/svg+xml'}[ext] || 'application/octet-stream');
     fs.createReadStream(file).pipe(res);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));

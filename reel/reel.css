@@ -1,13 +1,13 @@
-@font-face{font-family:Inter;src:url('../render/vendor/inter-1.ttf')}
+@font-face{font-family:Inter;src:url('../render/vendor/inter-0.ttf') format('truetype');font-weight:400;font-style:normal}
 :root{--paper:#fafaf7;--olive:#272b00;--accent:#dbe3ae;--muted:#5e624b;--line:#e2e4d8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);font-family:Inter,Arial,sans-serif;color:var(--olive)}
+body{margin:0;background:var(--paper);font-family:Inter,Arial,sans-serif;font-weight:400;font-synthesis:none;color:var(--olive)}
 #film,.scene,#world{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
 #world{overflow:visible}
 .scene{padding:0 115px;background:var(--paper);visibility:hidden}
 #hook{visibility:visible}
 h1,h2,p{margin:0}
-h1,h2{font-weight:500;font-size:120px;line-height:1;letter-spacing:-.067em}
+h1,h2{font-weight:400;font-size:120px;line-height:1;letter-spacing:-.067em}
 .brand{position:absolute;top:276px;left:115px;display:flex;align-items:center;gap:23px;font-size:48px;letter-spacing:-.05em}
 .brand img{width:47px}
 #hook h1{position:absolute;left:110px;top:546px}

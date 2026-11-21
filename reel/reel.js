@@ -57,6 +57,6 @@
     pending: [labels.waiting + 0.1],
     confirm: [labels.request + 0.13],
   };
-  window.__renderFrame = seconds => timeline.seek(seconds, false);
+  window.__renderFrame = seconds => { timeline.seek(seconds, false); };
   if (!new URLSearchParams(location.search).has('render')) timeline.play();
 })();

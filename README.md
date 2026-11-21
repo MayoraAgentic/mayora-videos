@@ -1,48 +1,71 @@
 # Mayora Demo
 
-Dos demos animadas con HTML, React y GSAP. La [demo general](render/GENERAL-DEMO.md)
-presenta el producto con un ejemplo de cotización. La [demo de venta](render/SALES-DEMO.md)
-muestra un piloto de atención al cliente y su oferta comercial.
+Repositorio de trabajo para crear demos de producto, reels y piezas comerciales
+de Mayora. Las composiciones usan HTML y GSAP. Las demos horizontales también
+usan React. Comparte el repositorio junto con el ZIP de **Mayora Creative Style**.
+La skill reúne los criterios de guion, diseño, cámara, lectura, sonido y entrega.
+Usa el repo para ejecutar y versionar cada pieza.
 
-## Reproducir y exportar
+## Empieza aquí
 
-Abre `Mayora General.html` o `Mayora Intro.html` para revisar la animación.
-Para exportar con audio, instala Node.js, Python 3 con NumPy y FFmpeg. Puppeteer
-instala Chromium mediante `npm ci`.
+Instala Node.js 22 o 24, Python 3 y FFmpeg. En macOS con Homebrew puedes instalar
+FFmpeg con `brew install ffmpeg`. Desde la raíz del clon:
 
 ```sh
-cd render
-npm ci
-npm run general:check
-npm run general:render
+npm --prefix render ci
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install numpy
+npm --prefix render run check
+npm --prefix render run reel:preview
 ```
 
-Para la demo de venta, usa `sales:check` y `sales:render`. Ambos renders generan
-su audio a partir del código. Consulta los [comandos de render](render/README.md).
+Puppeteer instala el navegador para captura. Las vistas previas guardan
+fotogramas y funcionan sin pistas de audio. Para probar el reel como video en
+un clon limpio:
+
+```sh
+SILENT=1 OUTPUT=output/reel-ensayo-v01.mp4 npm --prefix render run reel:draft
+```
+
+| Pieza | Origen | Guía |
+| --- | --- | --- |
+| Demo general | `Mayora General.html` | [Escenas, mezcla y exportación](render/GENERAL-DEMO.md) |
+| Demo de venta | `Mayora Intro.html` | [Escenas, audio y exportación](render/SALES-DEMO.md) |
+| Reel de presentación | `reel/index.html` | [Previsualizar, mezclar y exportar](reel/README.md) |
+| Pieza nueva | HTML en su propia carpeta | [Contrato de captura y comandos](render/README.md#piezas-nuevas) |
+
+## Trabajar con el equipo
+
+1. Pide al agente que use **Mayora Creative Style** y dale el objetivo, el público,
+   el formato, la duración y la llamada a la acción. Para instalar la skill en
+   Codex, descomprime el ZIP en `~/.codex/skills/` y verifica que exista
+   `~/.codex/skills/mayora-creative-style/SKILL.md`.
+2. Abre una rama por pieza o revisión, por ejemplo
+   `codex/reel-presentacion-v02`. Para una pieza nueva guarda juntos el HTML,
+   CSS, línea de tiempo GSAP y recursos propios. Reutiliza las fuentes y
+   librerías de `render/vendor/`.
+3. Revisa fotogramas y un borrador a **30 fps**. Comprueba encuadre, legibilidad y
+   tiempos. Mezcla con el corte definido y revisa los efectos frente a la música.
+4. Exporta a un nombre nuevo en `output/`, como
+   `mayora-reel-presentacion-v02-master-60fps.mp4`. El máster se captura a
+   **60 fps nativos** y densidad **2×** por defecto cuando el destino lo permite.
+   Reproduce el MP4 y comprueba dimensiones, duración y audio con `ffprobe`.
+5. Versiona el código y comparte el MP4 en la carpeta de entregas del equipo.
+   En la descripción del PR o la ficha de entrega registra versión, commit,
+   archivo, formato y origen de audio. Si usas Stable Audio, añade modelo,
+   revisión, prompt y semilla. Guarda también la toma elegida o mezcla aprobada
+   junto a la entrega si el equipo necesita poder reeditarla.
 
 ## Qué va en Git
 
 | Incluimos | Dejamos fuera |
 | --- | --- |
-| HTML, componentes, CSS, textos, escenas y tiempos GSAP | MP4 de entrega y pruebas, WAV generados, fotogramas y capturas de revisión |
-| Scripts de render, generación de audio y verificación | Dependencias instaladas, cachés, metadatos de macOS y registros locales |
-| Manifiestos, lockfiles, documentación y recursos que usa la demo, como SVG, fuentes y bibliotecas locales | Copias de seguridad, materiales sin uso en la demo, documentos de clientes y archivos de entorno |
+| Guion, composición, línea de tiempo, prompts, parámetros y código de mezcla | MP4, WAV generados, fotogramas, QA y entregas en `output/` |
+| Scripts, manifiestos, lockfiles y documentación de reproducción | Dependencias locales, entornos, cachés y registros |
+| Recursos de origen requeridos, como marcas SVG, fuentes e imágenes documentadas | Material de clientes, copias de seguridad y credenciales |
 
-Si un recurso original es imprescindible para reproducir la demo y no se puede
-generar, registra su origen y añade únicamente el archivo que usa el proyecto.
-Revisa `git diff --cached --stat` antes de cada commit y agrega las rutas explícitamente.
-
-## Versiones de la demo
-
-Versiona los cambios de guion, animación y render mediante commits. Exporta cada
-entrega a un nombre distinto bajo `output/` para conservar las versiones aprobadas.
-Por ejemplo, desde la raíz del proyecto:
-
-```sh
-OUTPUT=output/Mayora-General-Demo-55s-v3.mp4 npm --prefix render run general:render
-```
-
-Si una entrega necesita conservar exactamente la pista de una versión aprobada,
-usa `SOURCE_AUDIO` para indicar su MP4 local. Conserva o comparte ese archivo fuera
-de Git y anota el commit que produjo la entrega. Antes de entregar, revisa el
-video a velocidad normal y comprueba que los textos se puedan leer sin pausar.
+Si una pieza necesita un recurso de origen que no se puede regenerar, documenta
+su procedencia y conserva solo el archivo usado. Antes del commit revisa
+`git diff --cached --stat` y agrega rutas explícitas. Los comandos actuales de
+exportación escriben en `output/` y rechazan un nombre ya existente.
