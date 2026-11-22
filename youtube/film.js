@@ -15,6 +15,16 @@ story.items.forEach(item=>by('.items').append(row(...item.split('|'))));
  await Promise.all([...document.images].map(i=>i.decode()));
  tl.from('article',{x:75,opacity:0,duration:.8,ease:'power3.out'},0);
  tl.set('aside,.end',{autoAlpha:0},0);
+ // Travel across a shared set, settling before the next readable cue.
+ const shots={
+  recomendar:[[0,760,470,1.12],[3.95,1275,550,1.30],[7.05,680,610,1.23],[14,1340,620,1.40],[16.4,695,670,1.22]],
+  excepcion:[[0,775,480,1.12],[7.35,690,600,1.25],[12.05,1280,565,1.32],[17.6,690,650,1.22],[22,1370,595,1.40]],
+  'pregunta-real':[[0,795,475,1.12],[8.1,1290,575,1.34],[14.45,705,595,1.23],[24,775,610,1.10]]
+ };
+ const piece=location.pathname.split('/').pop().replace('.html','');
+ for(const [time,cx,cy,zoom] of shots[piece]){
+  tl.to('.world',{transformOrigin:'0 0',x:960-cx*zoom,y:540-cy*zoom,scale:zoom,duration:time===0?.68:1.05,ease:'power2.inOut'},time);
+ }
  let total=0;
  for(const [time,kind,copy] of story.events){
   if(kind==='source'){
@@ -22,7 +32,7 @@ story.items.forEach(item=>by('.items').append(row(...item.split('|'))));
   }else if(kind==='focus'){
    by('.badge').textContent='✓  '+copy;
    tl.from('.badge',{autoAlpha:0,y:15,duration:.5},time);
-   tl.to('.world',{scale:1.06,x:20,duration:.9,ease:'power2.inOut'},time-.9);
+
   }else if(kind==='result'){
    const result=by('.result'); const [title,...lines]=copy.split('|');
    result.querySelector('h2').textContent=title;
