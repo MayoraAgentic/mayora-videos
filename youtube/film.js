@@ -25,6 +25,8 @@ story.items.forEach(item=>by('.items').append(row(...item.split('|'))));
  for(const [time,cx,cy,zoom] of shots[piece]){
   tl.to('.world',{transformOrigin:'0 0',x:960-cx*zoom,y:540-cy*zoom,scale:zoom,duration:time===0?.68:1.05,ease:'power2.inOut'},time);
  }
+ // Clear the establishing title before tracking past its edge.
+ tl.to('nav,h1',{autoAlpha:0,y:-16,duration:.4,ease:'power2.in'},shots[piece][1][0]-.4);
  let total=0;
  for(const [time,kind,copy] of story.events){
   if(kind==='source'){

@@ -22,4 +22,4 @@ for name, story in stories.items():
     mix[-rate:] *= np.linspace(1,0,rate)[:,None]
     audio = out/f'{name}-mix-v03.wav'
     subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(rate),'-ac','2','-i','-','-c:a','pcm_s24le',str(audio)],input=mix.clip(-.95,.95).astype('<f4').tobytes(),check=True)
-    subprocess.run(['node','render/render-sales.cjs'],env={**os.environ,'FILM_ENTRY':f'youtube/{name}.html','DURATION':str(story['duration']),'SOURCE_AUDIO':str(audio),'OUTPUT':str(out/f'{name}-v03.mp4')},check=True)
+    subprocess.run(['node','render/render-sales.cjs'],env={**os.environ,'FILM_ENTRY':f'youtube/{name}.html','DURATION':str(story['duration']),'SOURCE_AUDIO':str(audio),'OUTPUT':str(out/f'{name}-v04.mp4')},check=True)
