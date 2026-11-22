@@ -51,9 +51,14 @@ const {openFilm,root} = require('./browser.cjs');
       encoder.stdin.on('error',error=>{film.errors.push(error.message);});
     }
     const times=preview?(process.env.TIMES?process.env.TIMES.split(',').map(Number):[2.4,5.8,10.5,15.5,19,20.9,24.4,26.4,31.7,37.7,41.7,46.5,52]):Array.from({length:Math.round(duration*fps)},(_,i)=>i/fps);
+    let lastKey, png;
     for(let i=0;i<times.length;i++){
-      await film.page.evaluate(t=>window.__renderFrame(t),times[i]);
-      const png=await film.page.screenshot({optimizeForSpeed:true,clip:{x:0,y:0,width,height}});
+      const key=await film.page.evaluate(t=>{
+        const value=window.__renderFrame(t);
+        return typeof value==='number'?value:null;
+      },times[i]);
+      if(key===null||key!==lastKey)png=await film.page.screenshot({optimizeForSpeed:true,clip:{x:0,y:0,width,height}});
+      lastKey=key;
       if(film.errors.length)throw Error(film.errors.join('\n'));
       if(preview)fs.writeFileSync(path.join(qa,`t-${times[i]}.png`),png);
       else await new Promise((resolve,reject)=>{
