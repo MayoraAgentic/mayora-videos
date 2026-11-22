@@ -18,11 +18,11 @@ story.items.forEach(item=>by('.items').append(row(...item.split('|'))));
  let total=0;
  for(const [time,kind,copy] of story.events){
   if(kind==='source'){
-   tl.fromTo('aside',{autoAlpha:0,x:70},{autoAlpha:1,x:0,duration:.85,ease:'power3.out'},time);
+   tl.fromTo('.source',{autoAlpha:0,x:70},{autoAlpha:1,x:0,duration:.85,ease:'power3.out'},time);
   }else if(kind==='focus'){
    by('.badge').textContent='✓  '+copy;
    tl.from('.badge',{autoAlpha:0,y:15,duration:.5},time);
-   tl.to('.world',{scale:1.08,x:-38,duration:.9,ease:'power2.inOut'},time-.9);
+   tl.to('.world',{scale:1.06,x:20,duration:.9,ease:'power2.inOut'},time-.9);
   }else if(kind==='result'){
    const result=by('.result'); const [title,...lines]=copy.split('|');
    result.querySelector('h2').textContent=title;
