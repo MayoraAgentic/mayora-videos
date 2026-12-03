@@ -2,14 +2,26 @@
 
 Repositorio de trabajo para crear demos de producto, reels y piezas comerciales
 de Mayora. Las composiciones usan HTML y GSAP. Las demos horizontales también
-usan React. Comparte el repositorio junto con el ZIP de **Mayora Creative Style**.
+usan React en la demo general y la de venta. El ZIP de **Mayora Creative Style** incluye una copia del código base.
 La skill reúne los criterios de guion, diseño, cámara, lectura, sonido y entrega.
 Usa el repo para ejecutar y versionar cada pieza.
+
+## Consigue el código base
+
+- **Con Git:** clona el [repositorio público](https://github.com/kssgarcia/mayora-videos)
+  con `git clone https://github.com/kssgarcia/mayora-videos.git`. Para actualizar
+  una copia de trabajo limpia, entra al repo y ejecuta `git switch main` y
+  `git pull --ff-only origin main`.
+- **Sin Git:** descomprime el ZIP de la skill y copia
+  `mayora-creative-style/assets/mayora-videos/` a tu espacio de trabajo. Allí
+  está este README y el código de partida. También puedes descargar el
+  [ZIP de main](https://github.com/kssgarcia/mayora-videos/archive/refs/heads/main.zip)
+  para tomar el código público más reciente.
 
 ## Empieza aquí
 
 Instala Node.js 22 o 24, Python 3 y FFmpeg. En macOS con Homebrew puedes instalar
-FFmpeg con `brew install ffmpeg`. Desde la raíz del clon:
+FFmpeg con `brew install ffmpeg`. Desde la raíz de la copia de trabajo:
 
 ```sh
 npm --prefix render ci
@@ -22,7 +34,7 @@ npm --prefix render run reel:preview
 
 Puppeteer instala el navegador para captura. Las vistas previas guardan
 fotogramas y funcionan sin pistas de audio. Para probar el reel como video en
-un clon limpio:
+una copia limpia:
 
 ```sh
 SILENT=1 OUTPUT=output/reel-ensayo-v01.mp4 npm --prefix render run reel:draft
@@ -33,6 +45,7 @@ SILENT=1 OUTPUT=output/reel-ensayo-v01.mp4 npm --prefix render run reel:draft
 | Demo general | `Mayora General.html` | [Escenas, mezcla y exportación](render/GENERAL-DEMO.md) |
 | Demo de venta | `Mayora Intro.html` | [Escenas, audio y exportación](render/SALES-DEMO.md) |
 | Reel de presentación | `reel/index.html` | [Previsualizar, mezclar y exportar](reel/README.md) |
+| Demos de YouTube | `youtube/*.html` | [Guiones y exportación](youtube/README.md) |
 | Pieza nueva | HTML en su propia carpeta | [Contrato de captura y comandos](render/README.md#piezas-nuevas) |
 
 ## Trabajar con el equipo
@@ -42,7 +55,7 @@ SILENT=1 OUTPUT=output/reel-ensayo-v01.mp4 npm --prefix render run reel:draft
    Codex, descomprime el ZIP en `~/.codex/skills/` y verifica que exista
    `~/.codex/skills/mayora-creative-style/SKILL.md`.
 2. Abre una rama por pieza o revisión, por ejemplo
-   `codex/reel-presentacion-v02`. Para una pieza nueva guarda juntos el HTML,
+   `codex/reel-presentacion-v02`. Para una pieza nueva parte de `reel/` en vertical o de `youtube/` en horizontal. Guarda juntos el HTML,
    CSS, línea de tiempo GSAP y recursos propios. Reutiliza las fuentes y
    librerías de `render/vendor/`.
 3. Revisa fotogramas y un borrador a **30 fps**. Comprueba encuadre, legibilidad y
