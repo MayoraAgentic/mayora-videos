@@ -11,3 +11,11 @@
 .short header {
   border-bottom: 1px solid #e2e4d8;
 }
+.short #hook-shot,
+.short #intro-shot {
+  position: absolute;
+  inset: 0;
+}
+.short #request .check {
+  flex: none;
+}
