@@ -67,3 +67,51 @@ section { visibility: hidden; background: var(--paper); overflow: hidden; }
 .closing { text-align: center; }
 .closing img { width: 72px; margin-bottom: 30px; filter: brightness(0) invert(1); }
 .closing h2 { font-size: 112px; }
+
+@font-face {
+  font-family: Inter;
+  src: url('inter-light.woff2') format('woff2');
+  font-weight: 300;
+}
+body { font-weight: 300; font-size: 27px; }
+h1, h2 { font-weight: 300; letter-spacing: -.055em; }
+h1, .chapter h2, .ready-copy h2 { font-size: 86px; }
+.brand { font-weight: 400; }
+.chapter, .ready-copy { top: 345px; }
+.card { border-color: #e7e8de; border-radius: 22px; }
+#workspace { left: 810px; top: 245px; width: 900px; height: 570px; }
+.window-head { height: 76px; padding: 15px 29px; font-size: 25px; }
+.window-head span { font-size: 19px; }
+#empty { font-size: 39px; }
+#compose { inset: auto 29px 27px; padding: 13px 42px 13px 18px; font-size: 21px; display: grid; }
+#compose span { float: none; }
+.compose-placeholder, .compose-draft { grid-area: 1 / 1; }
+#compose .send { position: absolute; right: 18px; top: 13px; font-weight: 400; }
+.conversation { inset: 108px 29px auto; }
+#discovery { bottom: 95px; overflow: hidden; }
+.exchange { position: relative; inset: auto; height: 141px; }
+.bubble { padding: 12px 18px; margin-bottom: 11px; border-radius: 17px; font-size: 27px; line-height: 1.3; }
+#production-stage { position: absolute; inset: 0; }
+#build { left: 1920px; right: auto; width: 1920px; visibility: visible; }
+.build-title h2 { font-size: 75px; }
+.inputs { left: 155px; }
+.source { width: 570px; padding: 22px 28px; }
+.source span, .build-status span { font-size: 20px; }
+#build-agent { top: 416px; width: 510px; height: 360px; }
+#build-agent img { width: 76px; }
+#build-agent p { font-size: 32px; }
+#customer-chat { left: 796px; top: 285px; width: 790px; height: 484px; }
+#customer-chat small { font-size: 18px; }
+#customer-chat .bubble { margin: 0 0 12px; max-width: 88%; }
+#customer-chat .user { margin-left: auto; }
+#customer-chat .chat-thread { padding: 24px 29px; }
+.whatsapp { width: 43px; height: 43px; border-radius: 13px; }
+.whatsapp::after { width: 25px; height: 25px; }
+#team-inbox { position: absolute; left: 1674px; top: 434px; width: 302px; padding: 22px; }
+.routing-label { color: var(--muted); font-size: 19px; }
+#team-inbox p { margin: 8px 0 4px; font-size: 25px; font-weight: 400; }
+.routing-detail { font-size: 20px; }
+.routing-status { display: inline-flex; gap: 7px; align-items: center; margin-top: 18px; border-radius: 99px; padding: 7px 11px; background: var(--green); font-size: 17px; font-weight: 400; }
+#quote-route { position: absolute; left: 1586px; top: 511px; width: 88px; height: 32px; }
+#quote-route path { fill: none; stroke: #8e9961; stroke-width: 2; stroke-dasharray: 1; }
+.closing h2 { font-size: 98px; }

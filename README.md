@@ -1,8 +1,9 @@
 # Mayora Demo
 
 Repositorio de trabajo para crear demos de producto, reels y piezas comerciales
-de Mayora. Las composiciones usan HTML y GSAP. Las demos horizontales también
-usan React en la demo general y la de venta. El ZIP de **Mayora Creative Style** incluye una copia del código base.
+de Mayora. Remotion centraliza el catálogo, la previsualización y la
+exportación. GSAP controla la cámara, las transiciones y los componentes
+de cada demo. El ZIP de **Mayora Creative Style** incluye una copia del código base.
 La skill reúne los criterios de guion, diseño, cámara, lectura, sonido y entrega.
 Usa el repo para ejecutar y versionar cada pieza.
 
@@ -20,21 +21,23 @@ Usa el repo para ejecutar y versionar cada pieza.
 
 ## Empieza aquí
 
-Instala Node.js 22 o 24, Python 3 y FFmpeg. En macOS con Homebrew puedes instalar
+Instala Node.js 22.12 o 24, Python 3 y FFmpeg. En macOS con Homebrew puedes instalar
 FFmpeg con `brew install ffmpeg`. Desde la raíz de la copia de trabajo:
 
 ```sh
-npm --prefix render ci
+npm run setup
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install numpy
-npm --prefix render run check
-npm --prefix render run reel:preview
+npm run check
+npm start
 ```
 
-Puppeteer instala el navegador para captura. Las vistas previas guardan
-fotogramas y funcionan sin pistas de audio. Para probar el reel como video en
-una copia limpia:
+En Studio aparecen las demos de venta, general, Instagram y «Agente desde
+cero». Studio recarga la composición al guardar archivos de origen. Usa
+`npm run preview` para guardar fotogramas, `npm run draft` para un
+borrador a 30 fps y `npm run render` para exportar el máster. Para probar el reel
+sin pista en una copia limpia:
 
 ```sh
 SILENT=1 OUTPUT=output/reel-ensayo-v01.mp4 npm --prefix render run reel:draft
@@ -45,6 +48,7 @@ SILENT=1 OUTPUT=output/reel-ensayo-v01.mp4 npm --prefix render run reel:draft
 | Demo general | `Mayora General.html` | [Escenas, mezcla y exportación](render/GENERAL-DEMO.md) |
 | Demo de venta | `Mayora Intro.html` | [Escenas, audio y exportación](render/SALES-DEMO.md) |
 | Reel de presentación | `reel/index.html` | [Previsualizar, mezclar y exportar](reel/README.md) |
+| Agente desde cero | `youtube/agent-from-scratch/index.html` | [Reproducción en Remotion](youtube/agent-from-scratch/remotion/README.md) |
 | Demos de YouTube | `youtube/*.html` | [Guiones y exportación](youtube/README.md) |
 | Pieza nueva | HTML en su propia carpeta | [Contrato de captura y comandos](render/README.md#piezas-nuevas) |
 
@@ -58,7 +62,7 @@ SILENT=1 OUTPUT=output/reel-ensayo-v01.mp4 npm --prefix render run reel:draft
    `codex/reel-presentacion-v02`. Para una pieza nueva parte de `reel/` en vertical o de `youtube/` en horizontal. Guarda juntos el HTML,
    CSS, línea de tiempo GSAP y recursos propios. Reutiliza las fuentes y
    librerías de `render/vendor/`.
-3. Revisa fotogramas y un borrador a **30 fps**. Comprueba encuadre, legibilidad y
+3. Recorre el montaje en Remotion Studio y revisa un borrador a **30 fps**. Comprueba encuadre, legibilidad y
    tiempos. Mezcla con el corte definido y revisa los efectos frente a la música.
 4. Exporta a un nombre nuevo en `output/`, como
    `mayora-reel-presentacion-v02-master-60fps.mp4`. El máster se captura a

@@ -8,6 +8,7 @@
 <main id="film">
   <div class="brand"><img src="../../reel/brand.svg" alt="">Mayora</div>
   <p class="simulation">Demo ilustrativa</p>
+  <div id="production-stage">
   <section id="setup">
     <div id="setup-world" class="world">
       <div class="chapter" id="create-title"><h1>Crea tu<br>negocio.</h1><p>Empieza en el chat de Mayora.</p></div>
@@ -18,7 +19,7 @@
         <div id="empty">
           <p>¿Qué quieres hacer hoy?</p>
         </div>
-        <div id="compose">Escribe un mensaje <span>↑</span></div>
+        <div id="compose"><span class="compose-placeholder">Escribe un mensaje</span><span class="compose-draft" aria-hidden="true"></span><span class="send">↑</span></div>
         <div class="conversation" id="creation">
           <div class="bubble user" id="new-business">Crea Taller Piñón, un taller de bicicletas.</div>
           <div class="bubble agent" id="business-created">Listo. Creé Taller Piñón.</div>
@@ -46,7 +47,7 @@
       <div class="build-title"><h2>Preparando tu agente.</h2><p>Mayora reúne lo que le contaste del taller.</p></div>
       <div class="inputs">
         <div class="card source"><span>Servicios</span><p>Pinchazos y frenos</p></div>
-        <div class="card source"><span>Horario</span><p>Lun–sáb · 9 a. m.–6 p. m.</p></div>
+        <div class="card source"><span>Horario y citas</span><p>Lun–sáb · 9 a. m.–6 p. m. · Sin cita</p></div>
         <div class="card source"><span>Derivación</span><p>Cotizaciones al equipo</p></div>
       </div>
       <svg id="connections" viewBox="0 0 1920 1080" aria-hidden="true">
@@ -62,14 +63,28 @@
       </div>
     </div>
   </section>
+  </div>
   <section id="ready">
     <div id="ready-world" class="world">
       <div class="ready-copy"><h2>Listo para<br>atender.</h2><p>Así responde en una prueba de WhatsApp.</p></div>
       <article class="card" id="customer-chat">
-        <header class="window-head"><i class="whatsapp"></i><div>Taller Piñón<small>Agente creado con Mayora</small></div></header>
-        <div class="bubble agent" id="client-question">¿Puedo llevar mi bici por un pinchazo?</div>
-        <div class="bubble user" id="client-answer">Sí. Atendemos hasta las 6 p. m. y puedes venir sin cita.</div>
+        <header class="window-head"><i class="whatsapp"></i><div>Taller Piñón<small>Prueba de WhatsApp</small></div></header>
+        <div class="chat-thread">
+          <div class="bubble user" id="client-question">¿Puedo llevar mi bici por un pinchazo?</div>
+          <div class="bubble agent" id="client-answer">Sí, hasta las 6 p. m. y sin cita.</div>
+          <div class="bubble user" id="quote-question">¿Me cotizas un ajuste de frenos?</div>
+          <div class="bubble agent" id="quote-answer">Paso tu solicitud al equipo del taller.</div>
+        </div>
       </article>
+      <aside class="card" id="team-inbox">
+        <span class="routing-label">Equipo del taller</span>
+        <p>Solicitud de cotización</p>
+        <div class="routing-detail">Ajuste de frenos</div>
+        <div class="routing-status"><span aria-hidden="true">✓</span> Enviada al equipo</div>
+      </aside>
+      <svg id="quote-route" viewBox="0 0 88 32" aria-hidden="true">
+        <path pathLength="1" d="M1 16H74M61 4l13 12-13 12"/>
+      </svg>
     </div>
   </section>
   <section id="close">
@@ -78,8 +93,16 @@
 </main>
 <script src="../../render/vendor/gsap.min.js"></script>
 <script src="../../render/vendor/SplitText.min.js"></script>
-<script src="../../render/vendor/Flip.min.js"></script>
 <script src="../../render/vendor/CustomEase.min.js"></script>
 <script src="../../render/vendor/MotionPathPlugin.min.js"></script>
-<script src="timeline.js"></script>
+<script type="module">
+  import {createFilmTimeline} from './timeline.js';
+
+  await document.fonts.ready;
+  await Promise.all(Array.from(document.images, image => image.decode()));
+  const {cueTimes, seek, play} = createFilmTimeline(document.body, window);
+  window.reelCueTimes = cueTimes;
+  window.__renderFrame = seek;
+  if (!new URLSearchParams(location.search).has('render')) play();
+</script>
 </html>

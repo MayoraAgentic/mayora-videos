@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const puppeteer = require('puppeteer');
+const {browserExecutable} = require('./remotion/settings.cjs');
 const root = path.resolve(__dirname, '..');
 async function openFilm({pixelRatio=1,entry="Mayora Intro.html", soundMotion=false,width=1920,height=1124}={}) {
   const errors = [];
@@ -18,7 +19,7 @@ async function openFilm({pixelRatio=1,entry="Mayora Intro.html", soundMotion=fal
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   let browser;
   try {
-    browser = await puppeteer.launch({headless:true,args:['--no-sandbox','--force-color-profile=srgb']});
+    browser = await puppeteer.launch({headless:true,executablePath:browserExecutable,args:['--no-sandbox','--force-color-profile=srgb']});
     const page = await browser.newPage();
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {

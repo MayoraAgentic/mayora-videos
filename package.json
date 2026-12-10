@@ -1,0 +1,14 @@
+{
+  "name": "mayora-videos",
+  "private": true,
+  "engines": {"node": ">=22.12.0"},
+  "scripts": {
+    "setup": "npm --prefix render ci",
+    "start": "npm run studio --",
+    "studio": "npm --prefix render run studio --",
+    "preview": "npm --prefix render run film:preview",
+    "draft": "FPS=30 PIXEL_RATIO=1 npm --prefix render run film:render",
+    "render": "npm --prefix render run film:render",
+    "check": "npm --prefix render run check"
+  }
+}
