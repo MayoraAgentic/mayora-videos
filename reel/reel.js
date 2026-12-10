@@ -3,8 +3,8 @@
   await Promise.all(Array.from(document.images, image => image.decode()));
   const timeline = gsap.timeline({ paused: true });
   const { labels } = timeline;
-  const flat = document.querySelector('#film').classList.contains('flat');
-  const timing = flat
+  const shortCut = document.querySelector('#film').dataset.cut === 'short';
+  const timing = shortCut
     ? { hook: 0, inquiry: .65, waiting: 2.05, intro: 3.15, proof: 6.1, chat: 6.85,
         answer: 8.75, reply: 10.55, request: 12.45, closing: 15.5, end: 19 }
     : { hook: 0, inquiry: .95, waiting: 3.35, intro: 5.4, proof: 10.15, chat: 11.12,
@@ -43,10 +43,10 @@
     }, at);
   };
   enter('#first', 'chat', 13, 0.38);
-  camera(flat ? 7.85 : 13.2, 530, 994, 1.12, 0.85);
+  camera(shortCut ? 7.85 : 13.2, 530, 994, 1.12, 0.85);
   enter('#answer', 'answer', 13, 0.38);
   enter('#reply', 'reply', 13, 0.38);
-  camera(flat ? 11.4 : 19.92, 540, 960, 1, 0.98);
+  camera(shortCut ? 11.4 : 19.92, 540, 960, 1, 0.98);
   enter('#request', 'request', 26, 0.55);
 
   uncover('#closing', '50% 50%', 'closing', 0.82);
