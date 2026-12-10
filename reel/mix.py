@@ -1,4 +1,5 @@
 """Mix the original Stable Audio take with reusable timeline-aligned UI cues."""
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -30,13 +31,17 @@ def gesture(name):
 
 
 def main():
-    music_path = OUTPUT / 'music.wav'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir', type=Path, default=OUTPUT)
+    parser.add_argument('--duration', type=float, default=DURATION)
+    args = parser.parse_args()
+    music_path = args.output_dir / 'music.wav'
     if not music_path.is_file():
-        raise SystemExit('Falta output/reel/music.wav. Consulta reel/README.md para preparar la pista.')
-    cues = json.loads((OUTPUT / 'cues.json').read_text())
+        raise SystemExit(f'Falta {music_path}. Consulta reel/README.md para preparar la pista.')
+    cues = json.loads((args.output_dir / 'cues.json').read_text())
     raw = subprocess.check_output([
         'ffmpeg', '-v', 'error', '-i', str(music_path),
-        '-af', 'apad', '-t', str(DURATION), '-ar', str(RATE), '-ac', '2', '-f', 'f32le', '-',
+        '-af', 'apad', '-t', str(args.duration), '-ar', str(RATE), '-ac', '2', '-f', 'f32le', '-',
     ])
     music = np.frombuffer(raw, dtype='<f4').reshape(-1, 2)
     time = np.arange(len(music)) / RATE
@@ -51,12 +56,12 @@ def main():
                 time, [seconds - 0.025, seconds, seconds + 0.065, seconds + 0.22],
                 [1, 0.68, 0.68, 1],
             ))
-    tail = np.clip((DURATION - time) / 0.45, 0, 1)
+    tail = np.clip((args.duration - time) / 0.45, 0, 1)
     mix = music * (0.75 * duck * tail)[:, None] + effects[:, None]
     mix *= min(1, 0.9 / np.max(np.abs(mix)))
     subprocess.run([
         'ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '2',
-        '-i', '-', '-c:a', 'pcm_s24le', str(OUTPUT / 'mix.wav'),
+        '-i', '-', '-c:a', 'pcm_s24le', str(args.output_dir / 'mix.wav'),
     ], input=mix.astype('<f4').tobytes(), check=True)
 
 

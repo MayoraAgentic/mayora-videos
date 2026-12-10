@@ -37,3 +37,24 @@ Para una revisión de imagen con una mezcla ya aprobada, usa
 `SOURCE_AUDIO=output/ruta-a-la-version-aprobada.mp4` junto al comando de render.
 Se copia la pista de audio de ese MP4. El máster captura a 2160×3840 y reduce a
 1080×1920 con Lanczos. Los 60 fps salen de la línea de tiempo de GSAP.
+
+## Prueba visual sin sombras ni bordes
+
+La variante `reel/flat.html` dura 19 segundos. Usa contraste entre superficies
+y espaciado, con la misma marca y la cámara del reel de presentación.
+
+Desde Stable Audio 3 MLX (revisión `790793b`), genera el WAV con
+`--dit sm-music --decoder same-s --seconds 19 --steps 8 --seed 601` y el
+[prompt de la variante](flat-music.txt). Guarda el archivo en
+`output/reel-flat/music.wav`.
+
+Desde la raíz del repo:
+
+```sh
+CUES_ONLY=1 FILM_ENTRY=reel/flat.html SIZE=1080x1920 DURATION=19 \
+  QA_DIR=output/reel-flat node render/render-sales.cjs
+python3 reel/mix.py --output-dir output/reel-flat --duration 19
+FILM_ENTRY=reel/flat.html SIZE=1080x1920 DURATION=19 QA_DIR=output/reel-flat \
+  SOURCE_AUDIO=output/reel-flat/mix.wav OUTPUT=output/Mayora-Reel-Superficies-Planas-19s-v01.mp4 \
+  node render/render-sales.cjs
+```
