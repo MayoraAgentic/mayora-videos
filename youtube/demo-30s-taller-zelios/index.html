@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mayora · Del chat al taller</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="conversation" class="scene">
+      <div class="studio-grid" aria-hidden="true"></div>
+      <div class="rear-plane rear-left" aria-hidden="true"></div>
+      <div class="rear-plane rear-right" aria-hidden="true"></div>
+      <svg class="workshop-rotor" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+        <circle cx="310" cy="310" r="281"/>
+        <circle cx="310" cy="310" r="249"/>
+        <circle cx="310" cy="310" r="86"/>
+        <path d="M310 61v163m176-90L371 249m188 61H396m90 176L371 371m-61 188V396m-176 90 115-115M61 310h163m-90-176 115 115"/>
+        <circle cx="310" cy="310" r="23"/>
+      </svg>
+      <div class="chat-world">
+        <article class="chat">
+          <header class="chat-header">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><circle cx="12" cy="31" r="8"/><circle cx="37" cy="31" r="8"/><path d="m12 31 8-14 7 14H12l9-10h11m5 10-6-18h5M16 16h8"/></svg>
+            </div>
+            <div>Taller Piñón <small>Taller de bicicletas</small></div>
+            <span class="service"><i aria-hidden="true"></i>WhatsApp</span>
+          </header>
+          <div class="thread">
+            <p class="message question">¿Pueden revisar<br>mis frenos?</p>
+            <div class="message reply">
+              <span><img src="../../reel/brand.svg" alt=""> Agente Mayora</span>
+              <p>Claro. ¿Qué bici tienes<br>y qué día te queda bien?</p>
+            </div>
+            <p class="message answer"><mark>Una urbana.</mark><br><mark>El viernes en la tarde.</mark></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="statement" class="scene">
+      <div class="bridge-halo" aria-hidden="true"></div>
+      <div class="bridge-ring" aria-hidden="true"></div>
+      <h1 class="statement" aria-label="Del chat al taller.">
+        <span class="statement-line"><span><b>Del</b> <b>chat</b></span></span>
+        <span class="statement-line"><span><b>al</b> <b>taller.</b></span></span>
+      </h1>
+    </section>
+
+    <section id="handoff" class="scene">
+      <div class="routing-grid" aria-hidden="true"></div>
+      <div class="routing-glow" aria-hidden="true"></div>
+      <div class="handoff-world">
+        <div class="data-heading"><span class="data-kicker"><i aria-hidden="true"></i> Conversación con Mayora</span><h2>Una solicitud,<br>lista para revisar.</h2></div>
+        <div class="data-labels" aria-hidden="true"><span>Servicio</span><span>Bicicleta</span><span>Preferencia</span></div>
+        <svg class="rails" viewBox="0 0 1920 1080" fill="none" aria-hidden="true">
+          <path id="service-route" d="M508 526H680C820 526 794 587 959 587S1149 531 1530 531"/>
+          <path id="bike-route" d="M508 608H728C818 608 854 648 959 648S1110 613 1530 613"/>
+          <path id="time-route" d="M508 690H686C818 690 821 709 959 709S1128 695 1530 695"/>
+          <circle class="route-junction" cx="960" cy="648" r="20"/>
+          <circle class="route-orbit" cx="960" cy="648" r="43"/>
+        </svg>
+        <div class="ticket-back back-two" aria-hidden="true"></div>
+        <div class="ticket-back back-one" aria-hidden="true"></div>
+        <article class="ticket">
+          <header class="ticket-top">
+            <span><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M9 4h12l7 7v21H9zM21 4v8h7M14 18h9m-9 6h8"/></svg></span>
+            <div>Bandeja del taller <small>Solicitud de servicio</small></div>
+          </header>
+          <h2>Revisión de frenos</h2>
+          <div class="ticket-rows"><p>Servicio</p><p>Bicicleta</p><p>Preferencia</p></div>
+          <footer class="ticket-status"><span><i aria-hidden="true"></i>Por confirmar</span><p>El taller confirma disponibilidad.</p></footer>
+        </article>
+        <div class="data-chip chip-service"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3"/><path d="M16 5v5m11 6h-5m-6 11v-5M5 16h5"/></svg>Frenos</div>
+        <div class="data-chip chip-bike"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="8" cy="21" r="5"/><circle cx="25" cy="21" r="5"/><path d="m8 21 6-9 5 9H8l7-7h7m3 7-5-14h4"/></svg>Urbana</div>
+        <div class="data-chip chip-time"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="8" width="22" height="19" rx="3"/><path d="M10 5v7m12-7v7M5 15h22m-16 6h4m3 0h4"/></svg>Viernes, tarde</div>
+      </div>
+    </section>
+
+    <section id="closing" class="scene">
+      <div class="end-halo" aria-hidden="true"></div>
+      <div class="end-copy">
+        <div class="brand"><img src="../../reel/brand.svg" alt="">Mayora</div>
+        <p>Conoce Mayora</p>
+      </div>
+    </section>
+  </main>
+  <script src="../../render/vendor/gsap.min.js"></script>
+  <script src="../../render/vendor/MotionPathPlugin.min.js"></script>
+  <script src="timeline.js"></script>
+</body>
+</html>
