@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mayora · Taller Piñón</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="opening" class="scene">
+      <div class="opening-grid"></div>
+      <header class="shop-kicker"><span class="registration-mark"></span><span>Taller Piñón<br><small>Taller de bicicletas</small></span></header>
+      <div class="bike-rig" aria-hidden="true">
+        <svg viewBox="0 0 1000 680" fill="none">
+          <defs>
+            <g id="spokes"><path d="M 0 0 L 0 -127 M 0 0 L 90 -90 M 0 0 L 127 0 M 0 0 L 90 90 M 0 0 L 0 127 M 0 0 L -90 90 M 0 0 L -127 0 M 0 0 L -90 -90" /></g>
+            <g id="wheel"><circle r="151" class="rubber"/><circle r="134" class="rim"/><use href="#spokes" class="spokes"/><circle r="14" class="hub"/></g>
+          </defs>
+          <path class="construction" d="M52 515H920M205 245V630M761 245V630M205 579H761M205 570V588M761 570V588"/>
+          <use href="#wheel" x="205" y="391"/>
+          <use href="#wheel" x="761" y="391"/>
+          <path class="frame" d="M205 391L357 221L456 394L205 391 M357 221L664 231L456 394 M664 231L761 391 M357 221L329 162 M664 231L648 160L701 141"/>
+          <path class="details" d="M290 153H365M455 394L480 433H516M196 409L461 414M460 376L201 377"/>
+          <circle cx="456" cy="394" r="26" class="crank"/>
+          <circle cx="761" cy="391" r="35" class="rotor"/>
+          <path class="rotor-axis" d="M761 363v56m-28-28h56m-48-20 40 40m0-40-40 40"/>
+          <circle cx="761" cy="391" r="64" class="brake-focus"/>
+          <path class="brake-guide" d="M808 344L858 291H915"/>
+          <circle cx="915" cy="291" r="6" class="guide-node"/>
+        </svg>
+      </div>
+      <article class="incoming surface">
+        <div class="incoming-top"><span class="wa" aria-hidden="true"></span>WhatsApp</div>
+        <h1>¿Pueden revisar<br>mis frenos?</h1>
+      </article>
+      <span class="sample-label">Conversación de ejemplo</span>
+    </section>
+
+    <section id="statement" class="scene">
+      <div class="statement-wrap">
+        <h2 aria-label="Del chat al taller."><span>Del</span><span>chat</span><span>al</span><span>taller.</span></h2>
+        <svg viewBox="0 0 590 20" class="title-stroke" aria-hidden="true"><path d="M8 14C180 5 390 5 580 11"/></svg>
+      </div>
+    </section>
+
+    <section id="conversation" class="scene">
+      <div class="chat-world">
+        <aside class="chat-context">
+          <span class="context-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v15H15l-5 4v-4H5zM10 13h12m-12 4h8"/></svg></span>
+          <div>Taller<br>Piñón</div>
+        </aside>
+        <article class="chat surface">
+          <header><span class="wa" aria-hidden="true"></span><div>WhatsApp <small>Taller Piñón</small></div></header>
+          <div class="messages">
+            <p class="question">¿Pueden revisar mis frenos?</p>
+            <section class="reply"><span>Agente de Mayora</span>Claro. ¿Qué bici tienes y qué día te queda bien?</section>
+            <p class="answer">Una urbana. El viernes en la tarde.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="handoff" class="scene">
+      <div class="handoff-world">
+        <header class="handoff-heading"><span>Mayora para tu equipo</span><h2>Del chat a una solicitud.</h2></header>
+        <svg class="route-canvas" viewBox="0 0 1920 1080" aria-hidden="true">
+          <path class="route-track" d="M 527 462 H 634 Q 668 462 697 490 L 760 550 Q 788 578 823 578 H 881 M 527 578 H 881 M 527 694 H 634 Q 668 694 697 666 L 760 606 Q 788 578 823 578 H 881"/>
+          <path class="route-branch" d="M 527 462 H 634 Q 668 462 697 490 L 760 550 Q 788 578 823 578 H 881"/>
+          <path class="route-branch" d="M 527 578 H 881"/>
+          <path class="route-branch" d="M 527 694 H 634 Q 668 694 697 666 L 760 606 Q 788 578 823 578 H 881"/>
+          <path class="route-track" d="M881 578 H 1086 C 1235 578 1225 650 1350 650 H 1495"/>
+          <path class="route-main" d="M881 578 H 1086 C 1235 578 1225 650 1350 650 H 1495"/>
+          <circle class="route-origin" cx="881" cy="578" r="10"/>
+          <circle class="route-target" cx="1495" cy="650" r="38"/>
+          <circle class="route-orbit" cx="1495" cy="650" r="55"/>
+          <g class="route-signal"><circle r="22"/><path d="M-7 0H7M0-7V7"/></g>
+        </svg>
+        <div class="fields">
+          <div class="field"><span>Servicio</span><strong>Frenos</strong></div>
+          <div class="field"><span>Bicicleta</span><strong>Urbana</strong></div>
+          <div class="field"><span>Preferencia</span><strong>Viernes, tarde</strong></div>
+        </div>
+        <div class="order-destination"><span>Destino</span><div>Bandeja del taller</div></div>
+      </div>
+    </section>
+
+    <section id="order" class="scene">
+      <div class="order-scene">
+        <article class="order-card surface">
+          <header>
+            <span class="order-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 6h18l7 7v28H13zM30 6v9h8M19 23h13m-13 5h13m-13 5h8"/></svg></span>
+            <div>Solicitud de servicio<small>Taller Piñón</small></div>
+          </header>
+          <h2>Revisión de frenos</h2>
+          <div class="order-details"><div><span>Bicicleta</span><strong>Urbana</strong></div><div><span>Preferencia</span><strong>Viernes, tarde</strong></div></div>
+          <footer><span class="pending"><i></i>Por confirmar</span><small>El taller confirma disponibilidad.</small></footer>
+        </article>
+      </div>
+    </section>
+
+    <section id="closing" class="scene">
+      <div class="end-copy">
+        <div class="brand"><img src="../../reel/brand.svg" alt="">Mayora</div>
+        <p>Conoce Mayora</p>
+      </div>
+    </section>
+  </main>
+  <script src="../../render/vendor/gsap.min.js"></script>
+  <script src="../../render/vendor/MotionPathPlugin.min.js"></script>
+  <script src="timeline.js"></script>
+</body>
+</html>
