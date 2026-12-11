@@ -1,0 +1,98 @@
+#business {
+  visibility: visible;
+  background: #eff1df;
+}
+.shot {
+  position: absolute;
+  inset: 0;
+}
+.business-name {
+  position: absolute;
+  left: 115px;
+  top: 510px;
+  z-index: 1;
+}
+.eyebrow {
+  color: var(--muted);
+  font-size: 30px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.business-name h1 {
+  margin: 24px 0 36px;
+  font-size: 172px;
+  letter-spacing: -.075em;
+}
+.service {
+  font-size: 50px;
+  letter-spacing: -.04em;
+}
+.wheel {
+  position: absolute;
+  left: 650px;
+  top: 680px;
+  width: 610px;
+  aspect-ratio: 1;
+  border: 24px solid #d5dbb6;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 15deg, #d5dbb6 0deg 1deg, transparent 1deg 30deg);
+}
+.wheel::after {
+  content: '';
+  position: absolute;
+  inset: 43%;
+  border-radius: 50%;
+  background: #d5dbb6;
+}
+#demo {
+  background: var(--paper);
+}
+#chat-preview {
+  position: absolute;
+  z-index: 1;
+  left: 155px;
+  top: 672px;
+  width: 740px;
+  height: 130px;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  padding-inline: 24px;
+  font-size: 44px;
+}
+#thread {
+  position: absolute;
+  top: 468px;
+  left: 115px;
+  width: 820px;
+  min-height: 760px;
+  padding: 29px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 22px 70px -32px #272b0029;
+}
+#thread header {
+  border-bottom: 1px solid var(--line);
+}
+#thread .bubble {
+  font-size: 42px;
+  margin-top: 30px;
+}
+#end-card {
+  color: var(--paper);
+  background: var(--olive);
+}
+#end-card .brand img {
+  filter: brightness(0) invert(1);
+}
+#end-card h2 {
+  position: absolute;
+  top: 665px;
+  left: 110px;
+}
+#end-card p {
+  position: absolute;
+  top: 967px;
+  left: 115px;
+  font-size: 42px;
+}

@@ -9,66 +9,63 @@
 </head>
 <body>
   <main id="film">
-    <div class="brand"><img src="../../reel/brand.svg" alt=""> Mayora</div>
-
     <section id="problem" class="shot">
-      <div class="copy">
-        <p class="eyebrow">Atención al cliente</p>
-        <h1>Hay clientes<br>esperando<br>respuesta.</h1>
-      </div>
-      <div class="panel inbox">
-        <div class="avatar whatsapp" aria-hidden="true"></div>
-        <div>
-          <p class="label">WhatsApp</p>
-          <p class="message">¿Me cotizan 12 termos con logo?</p>
+      <div class="opening-world">
+        <h1>Tu cliente<br>espera.</h1>
+        <div class="notification">
+          <div class="panel inbox">
+            <div class="avatar whatsapp" aria-hidden="true"></div>
+            <div>
+              <p class="label">WhatsApp</p>
+              <p class="message">¿Me cotizan 12 termos con logo?</p>
+            </div>
+          </div>
+          <p class="waiting"><i></i> Sin responder</p>
         </div>
-        <div class="waiting"><i></i> Sin responder</div>
       </div>
     </section>
 
     <section id="solution" class="shot">
-      <div class="copy">
-        <h2>Mayora atiende<br>tu WhatsApp.</h2>
-        <p class="support">Responde y recoge los datos<br>para tu equipo.</p>
-      </div>
-      <div class="connection">
-        <div class="node"><img src="../../reel/brand.svg" alt="Mayora"></div>
-        <div class="circuit"><div class="signal"></div></div>
-        <div class="node"><div class="whatsapp" role="img" aria-label="WhatsApp"></div></div>
-      </div>
+      <h2 class="typed-title" aria-label="Mayora atiende tu WhatsApp.">Mayora atiende tu WhatsApp.</h2>
     </section>
 
-    <section id="example" class="shot">
-      <div class="copy">
-        <p class="eyebrow">Ejemplo</p>
-        <h2>Una consulta<br>de cotización.</h2>
-      </div>
-      <div class="panel thread">
-        <header>
-          <div class="avatar whatsapp" aria-hidden="true"></div>
-          <div>WhatsApp <small>Conversación de ejemplo</small></div>
-        </header>
-        <div class="bubble received" id="question">¿Me cotizan 12 termos con logo?</div>
-        <div class="bubble sent" id="answer">
-          <span>Agente de Mayora</span>
-          Claro, ¿a qué correo enviamos la cotización?
+    <section id="workflow" class="shot">
+      <div class="workflow-world">
+        <div id="chat" class="workspace">
+          <div class="chat-camera">
+            <div class="panel thread">
+              <header>
+                <div class="avatar whatsapp" aria-hidden="true"></div>
+                <div>WhatsApp <small>Conversación de ejemplo</small></div>
+              </header>
+              <p class="bubble received" id="question">¿Me cotizan 12 termos con logo?</p>
+              <p class="bubble sent" id="answer">
+                <span>Agente de Mayora</span>
+                Claro, ¿a qué correo enviamos la cotización?
+              </p>
+              <p class="bubble received" id="email">laura@example.com</p>
+            </div>
+          </div>
         </div>
-        <div class="bubble received" id="email">laura@example.com</div>
-      </div>
-    </section>
 
-    <section id="outcome" class="shot">
-      <div class="copy">
-        <h2>Tu equipo<br>confirma precio<br>y entrega.</h2>
-      </div>
-      <div class="panel request">
-        <div class="request-head">
-          <div class="document" aria-hidden="true"><i></i><i></i><i></i></div>
-          <p>Solicitud de cotización</p>
+        <div id="outcome" class="workspace">
+          <div class="team-view">
+            <p class="team-label">Bandeja de tu equipo</p>
+            <div class="panel request">
+              <div class="request-head">
+                <div class="document" aria-hidden="true"><i></i><i></i><i></i></div>
+                <p>Solicitud de cotización</p>
+              </div>
+              <p class="order">12 termos con logo</p>
+              <p class="email">laura@example.com</p>
+              <p class="status"><i></i> Por confirmar precio y entrega</p>
+            </div>
+          </div>
+          <div class="brand">
+            <img src="../../reel/brand.svg" alt="">
+            Mayora
+          </div>
         </div>
-        <p class="order">12 termos con logo</p>
-        <p class="email">laura@example.com</p>
-        <p class="status"><i></i> Por preparar</p>
       </div>
     </section>
   </main>
