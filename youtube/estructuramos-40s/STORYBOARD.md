@@ -1,0 +1,50 @@
+# Estructuramos Colombia · Una pérgola por cotizar
+
+Propuesta comercial de Mayora para quien dirige o atiende las cotizaciones de Estructuramos Colombia. 40 segundos, 16:9, español colombiano. La historia se entiende con imagen y texto. Música y efectos sin locución.
+
+**Mensaje.** Mayora puede reunir ubicación, medidas y foto de una solicitud que llega por WhatsApp y pasar el contexto al equipo para que cotice.
+
+**Prueba visible.** Una sola ficha reúne «Pérgola para terraza», «Envigado», «4 × 3 m» y la misma foto que la persona envió. El estado «Por cotizar» deja la decisión en manos del equipo. **CTA.** «Conversemos sobre tu WhatsApp.»
+
+## Hechos y alcance de la propuesta
+
+- El sitio oficial ubica la empresa en Medellín, describe la fabricación de estructuras metálicas, ofrece estructuras livianas ajustadas a las necesidades del cliente, muestra una imagen de pérgola e invita a cotizar. La fotografía publicada se toma como evidencia de contexto visual. [Estructuramos Colombia](https://www.estructuramoscolombia.com/)
+- Datos del caso, conversación, interfaz de WhatsApp y bandeja son ilustrativos. El sitio publica teléfono, correo y formulario. El canal por WhatsApp y el flujo con Mayora se presentan como propuesta, sin afirmar adopción, alcance de la integración o cobertura en Envigado. La ubicación y las medidas son las que declara la persona del ejemplo.
+- La foto de terraza es un recurso original creado para la pieza con ImageGen. El volumen de la pérgola superpuesto es una ilustración editorial, rotulada «Referencia visual» durante la secuencia. La bandeja conserva la foto que llegó en el chat. El flujo termina con la solicitud pendiente de cotización.
+
+## Guion técnico
+
+| Plano · tiempo | Qué entiende el espectador | Punto de atención y acción visible | Composición, cámara y corte | Texto y lectura estable | Intención sonora |
+| --- | --- | --- | --- | --- | --- |
+| E01 · 0–5,5 s | Una persona quiere cotizar una pérgola con Estructuramos Colombia. | La petición y el gesto de envío. | Plano cercano y ancho de la conversación, con el encabezado visible. Quedarse en el texto cuando sale; corte limpio. | «Estructuramos» y «WhatsApp». «Hola, quiero cotizar una pérgola para mi terraza.» completa hacia 2,4 s, legible hasta 5,3 s. | Pulso discreto. Teclas durante la escritura y un golpe corto al enviar. |
+| E02 · 5,5–8 s | Mayora reúne lo que necesita el equipo. | Las palabras al centro. | Fondo oliva uniforme, centro óptico y cámara fija. Breve entrada de texto y quietud. | «Mayora reúne los detalles.» completo hacia 6,15 s, fijo hasta 7,6 s. | Bajar la instrumentación al corte. Un solo toque seco cuando termina de aparecer la frase. |
+| E03 · 8–13 s | El agente pide tres datos y la persona se los envía. | Primero la pregunta, luego la línea de datos con la foto adjunta. | Primer plano recortado de dos intervenciones. Dejar fija la pregunta antes de desplazar el foco al adjunto. La foto queda ubicada a la derecha y prepara el salto de escala. | «¿Dónde queda? Envíame ancho, fondo y una foto.» desde 8,35 s. «Envigado · 4 × 3 m» hacia 10,3 s y la foto hacia 11,5 s. Ambas se reconocen antes de que la cámara siga la foto. | Entrada de mensaje corta. Un clic suave al adjuntar. Dejar espacio antes del acento. |
+| E04 · 13–18,5 s | Esa foto da contexto al tipo de proyecto que quieren cotizar. | El encuadre de la terraza se amplía y dos líneas suben desde el piso hasta sugerir la pérgola. | Foto a sangre en 13,00 s. Perspectiva fija mientras aparecen trazos de medidas y marcos; se puede sugerir la sombra de las lamas para cerrar el dibujo. Sostener la forma y recortar de nuevo a la foto original. | «Referencia visual» al comenzar el trazo. «4 m» y «3 m» junto al dibujo. Forma completa hacia 16,4 s y quieta hasta 18,1 s. | Acento musical fijo en 13,00 s. Textura metálica breve al encajar el marco, con la música ya habiendo marcado la expansión. |
+| E05 · 18,5–24 s | El agente explica a quién le pasa la solicitud. | Respuesta junto a la foto que envió el cliente. | Plano medio asimétrico. Recuperar la terraza sin el trazo; la respuesta entra a su costado. La foto prepara el siguiente desplazamiento. | «Ya tengo los datos. Le paso tu solicitud al equipo.» estable hacia 19,9 s y hasta 23,8 s. | Mismo timbre de mensaje que E03. Separación entre el efecto y el comienzo de la lectura. |
+| E06 · 24–28,5 s | El adjunto viaja del chat a la bandeja comercial. | La misma foto con las medidas, visible durante el trayecto. | Seguimiento lateral de la ficha. La bandeja entra por la derecha y da un destino concreto al movimiento. La cámara se detiene antes de presentar el resultado. | «4 × 3 m» permanece junto al adjunto. «Bandeja» reconocible antes de que llegue la ficha. | Una textura corta en el desplazamiento. Reservar el sonido de recepción para el asentamiento de E07. |
+| E07 · 28,5–36,5 s | El equipo tiene lo que la persona envió y se encarga de cotizar. | Primero foto más ficha, luego «Por cotizar». | Plano abierto y frontal de una sola ficha. Miniatura grande a un lado y datos alineados al otro. La quietud deja ver todo a la vez. | «Bandeja», «Pérgola para terraza», «Envigado», «4 × 3 m», «Por cotizar». Todo fijo desde 29 s hasta 36,3 s. | Confirmación corta al asentarse la ficha. Base estable al aparecer el estado. |
+| E08 · 36,5–40 s | Se puede conversar con Mayora para adaptar el flujo al negocio. | Marca de Mayora y CTA. | Composición centrada sobre oliva. Mantener las proporciones del símbolo oficial. | «Mayora» y «Conversemos sobre tu WhatsApp.» completo hacia 37,4 s; sostener hasta el final. | Cadencia breve y caída natural al cierre. |
+
+Los tiempos dentro de cada plano son objetivos de lectura. E04 entra a 13,00 s (fotograma 390 a 30 fps y 780 a 60 fps, con índice desde cero). Pasar a sonido los eventos medidos en el corte y usar los IDs E01–E08 en las notas de revisión.
+
+## Diseño de la revelación
+
+1. **Entrada · 12,3–13,5 s.** La silueta de montaña, el borde del umbral y la maceta alta permiten identificar la misma terraza cuando el adjunto crece. La imagen ocupa el cuadro en el golpe de 13 s. El texto «Referencia visual» aparece al comenzar el trazo.
+2. **Construcción · 13,5–16,4 s.** Las líneas que evocan ancho y fondo capturan primero la mirada en el piso. Se levantan los montantes, se une el marco y aparecen las lamas en dirección coherente con la perspectiva de la terraza. Al asentarse la última lama, dejar fija la composición.
+3. **Salida · 16,4–18,5 s.** Conservar horizonte, macetas y recorte durante la lectura de la silueta. Al regresar al chat, el adjunto vuelve a mostrar el piso original desde el mismo ángulo.
+
+**Continuidad por corte.** E01 → E02 lleva la palabra «cotizar» como tarea. E02 → E03 convierte «detalles» en la petición concreta. E03 → E04 conserva el ángulo de terraza y el dato de 4 × 3 m en la motivación del trazo. E04 → E05 conserva foto y perspectiva al retirar la superposición. E05 → E06 sigue la foto adjunta. E06 → E07 conserva la foto y las medidas durante la llegada a la bandeja, donde se recuperan también el objeto y la ubicación. E07 → E08 lleva la idea de un WhatsApp que desemboca en la bandeja del equipo.
+
+Para el animatic, probar el corte directo de adjunto a foto en 13 s y el encuadre que expande el adjunto en los últimos fotogramas de E03. Elegir según cuál deje reconocer antes la terraza y leer los datos. Centrar el recorte de la miniatura en el piso y la montaña, con al menos una maceta visible.
+
+## Referencias de montaje y sonido
+
+- En *Flora*, revisé los fotogramas del MP4 codificado a lo largo del corte y con más densidad alrededor de 13 s. El catálogo cede la pantalla al ramo justo en 13 s, el mismo ramo vuelve junto al chat y termina en la ficha. La medición del audio del MP4 confirma un ataque en esa expansión. Adaptación: usar un salto de escala sobre la terraza, y reconocer la foto como adjunto original en el resultado. [Guion de Flora](../floristeria-40s/STORYBOARD.md)
+- En *ChatGPT for Real Estate*, la instalación queda aislada antes del texto de sección, y hacia 43–46 s la imagen de una habitación pasa de un resultado con máscara a gran escala. La energía medida del audio cae cerca de 7–8,5 s antes de volver al tramo tipográfico, y vuelve a crecer cerca de 45 s sobre la expansión de la habitación. Adaptación: aligerar E02 y reservar el mayor golpe para E04. Prescindir de la secuencia de instalación, los iconos flotantes y los resultados múltiples. [Anuncio de OpenAI](https://www.youtube.com/watch?v=5dsbNngehvs)
+- Studio Dumbar documenta que cada capa sonora acompaña un elemento distinto de la identidad en movimiento. Aplicarlo con un timbre para mensajes, un golpe musical para ampliar la foto y un sonido independiente para el arribo a la bandeja. [Caso de Studio Dumbar](https://studiodumbar.com/work/openai-brand-film)
+
+## Entrega a movimiento
+
+Inter Regular, papel cálido y oliva Mayora en las superficies de producto. Luz cálida y metal grafito en el plano de terraza. Referencias de color: papel `#FAFAF7`, oliva `#272B00`, línea `#E2E4D8`, acento `#DBE3AE`. Mantener los textos de chat, estado y CTA visibles a escala de reproducción. La marca al cierre es la de quien propone el flujo.
+
+Usar los [paneles anotados](../../output/estructuramos-40s-v01/qa/direccion/storyboard.png), los fotogramas de estilo de [entrada](../../output/estructuramos-40s-v01/qa/direccion/estilo-E01.png), [revelación](../../output/estructuramos-40s-v01/qa/direccion/estilo-E04.png) y [bandeja](../../output/estructuramos-40s-v01/qa/direccion/estilo-E07.png), y los pasos de [entrada](../../output/estructuramos-40s-v01/qa/direccion/E04-entrada.png) y [construcción](../../output/estructuramos-40s-v01/qa/direccion/E04-construccion.png) del plano E04. En el animatic comprobar que el adjunto se reconoce en el montaje sin audio y que la ficha mantiene la lectura al menos cuatro segundos. Enviar a sonido el instante del título completo, el golpe fijo de 13 s, el reconocimiento de la pérgola y el arribo exacto de la ficha. La toma musical y los microtiempos de aparición se fijan con el corte.

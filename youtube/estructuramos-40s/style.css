@@ -1,0 +1,133 @@
+@font-face {
+  font-family: Inter;
+  src: url('../../render/vendor/inter-0.ttf') format('truetype');
+  font-weight: 400;
+  font-display: block;
+}
+
+:root {
+  --paper: #fafaf7;
+  --olive: #272b00;
+  --ink: #1a1b12;
+  --muted: #65694f;
+  --line: #e2e4d8;
+  --accent: #dbe3ae;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { color: var(--ink); background: var(--paper); font: 400 36px/1.24 Inter, sans-serif; font-synthesis: none; }
+p, h1, dl, dd, figure { margin: 0; font-weight: 400; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #f0f1e8; }
+.scene { position: absolute; inset: 0; visibility: hidden; }
+.vectors { position: absolute; width: 0; height: 0; }
+.icon { flex-shrink: 0; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+.whatsapp { display: inline-block; width: 29px; height: 29px; background: currentColor; mask: url('../../assets/whatsapp.svg') center / contain no-repeat; }
+#world {
+  position: absolute; width: 4380px; height: 1080px; transform-origin: 0 0;
+  background:
+    radial-gradient(ellipse at 19% 52%, #fbfbf5 0%, transparent 32%),
+    radial-gradient(ellipse at 65% 52%, #fbfbf5 0%, transparent 33%),
+    linear-gradient(#404a3a09 1px, transparent 1px) 40px 38px / 80px 80px,
+    linear-gradient(90deg, #404a3a09 1px, transparent 1px) 40px 38px / 80px 80px,
+    #ebede1;
+}
+.window {
+  position: absolute; border: 1px solid var(--line); border-radius: 34px;
+  background: var(--white); box-shadow: 0 30px 100px -35px #272b0038;
+}
+#chat { left: 238px; top: 155px; width: 1444px; height: 770px; overflow: hidden; }
+.chat-head, .inbox-head { display: flex; align-items: center; height: 124px; padding: 0 48px; gap: 23px; border-bottom: 1px solid var(--line); color: var(--olive); font-size: 33px; letter-spacing: -.9px; }
+.business-avatar { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--accent); }
+.business-avatar .icon { width: 40px; height: 40px; stroke-width: 2.45px; }
+.channel { margin-left: auto; display: inline-flex; align-items: center; gap: 12px; font-size: 27px; color: #47644d; letter-spacing: 0; }
+#chat-main { position: absolute; inset: 124px 0 0; background: linear-gradient(160deg, #f7f8f2, #edf0e5); }
+#opening-plan { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #84906647; stroke-width: 1.4px; fill: none; }
+.opening-measure { stroke-dasharray: 5 6; }
+#compose { position: absolute; left: 124px; top: 306px; width: 1196px; }
+.compose-box {
+  position: relative; display: grid; grid-template-columns: 1fr 68px; align-items: center; gap: 24px;
+  min-height: 118px; padding: 20px 24px 20px 37px; border-radius: 66px;
+  background: white; border: 1px solid var(--line); box-shadow: 0 14px 36px -20px #272b0040;
+}
+.compose-box p { font-size: 42px; letter-spacing: -1.3px; white-space: nowrap; }
+.caret { display: inline-block; width: 2px; height: .9em; margin-left: 4px; vertical-align: -.1em; background: #658954; }
+.send { display: grid; place-items: center; width: 68px; height: 68px; color: var(--olive); background: var(--accent); border-radius: 50%; }
+.send .icon { width: 34px; height: 34px; stroke-width: 1.9; }
+.touch { position: absolute; right: 23px; top: 23px; width: 68px; height: 68px; border: 2px solid #687743; border-radius: 50%; }
+.bubble { position: absolute; padding: 27px 34px; border-radius: 29px; font-size: 43px; letter-spacing: -1.55px; line-height: 1.19; }
+.customer { color: #263616; background: #dce9d1; border-bottom-right-radius: 8px; }
+.agent { background: var(--olive); color: var(--paper); border-bottom-left-radius: 8px; }
+.agent-label { display: flex; align-items: center; gap: 11px; font-size: 23px; letter-spacing: 0; color: #e3e8c7; margin-bottom: 13px; }
+.agent-label img { width: 26px; height: 26px; filter: brightness(0) invert(1); }
+#sent { display: flex; align-items: flex-end; gap: 24px; right: 119px; top: 233px; }
+#sent .icon { align-self: end; color: #476944; width: 30px; height: 30px; }
+#prompt { left: 75px; top: 66px; width: 700px; }
+#reply { left: 847px; top: 146px; width: 420px; white-space: nowrap; }
+#attachment-caption { position: absolute; left: 854px; top: 516px; display: flex; align-items: center; gap: 10px; color: #52614c; font-size: 25px; }
+#confirmation { left: 75px; top: 292px; width: 710px; }
+#confirmation p { white-space: nowrap; }
+
+#tile { position: absolute; z-index: 2; left: 0; top: 0; width: 624px; height: 351px; border-radius: 26px; overflow: hidden; transform-origin: 0 0; background: #7a8066; }
+.terrace-photo { width: 100%; height: 100%; display: block; object-fit: cover; }
+#tile-data {
+  display: flex; align-items: center; gap: 12px; position: absolute; left: 17px; bottom: 17px; padding: 12px 23px;
+  color: var(--olive); background: var(--paper); border-radius: 28px; font-size: 29px; white-space: nowrap;
+}
+#tile-data i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+
+#bridge { display: grid; place-items: center; background: var(--paper); color: var(--olive); }
+.title-drawing { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #9ca37e; stroke-width: 1.4px; }
+.title-outline, .title-ticks { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.title-ticks { stroke: #bec3a8; }
+.editorial { position: relative; text-align: center; font-size: 131px; line-height: 1.017; letter-spacing: -8px; }
+.editorial span, .editorial b { display: block; }
+.editorial span { overflow: clip; padding: 6px 32px 17px; }
+.editorial b { font-weight: 400; }
+
+#reference { background: #7d806d; }
+#reference > img, #plan { position: absolute; inset: 0; height: 100%; }
+#plan { width: 100%; }
+.reference-tag {
+  display: flex; align-items: center; gap: 14px; position: absolute; top: 62px; left: 68px;
+  padding: 14px 22px; color: var(--olive); background: var(--paper); border-radius: 44px; font-size: 28px;
+}
+.reference-tag .icon { width: 27px; height: 27px; }
+.measure-path { stroke: #edf8b4; stroke-width: 2.8px; fill: none; stroke-linecap: square; stroke-dasharray: 1; stroke-dashoffset: 1; paint-order: stroke; filter: drop-shadow(0 1px 2px #1c2818); }
+.measure-value { fill: #eaf2c3; }
+.measure-value text { font-size: 27px; fill: var(--olive); text-anchor: middle; }
+.beam-edge, .beam-body, .beam-glint { fill: none; stroke-linecap: square; stroke-linejoin: bevel; stroke-dasharray: 1; }
+.beam-edge { stroke: #181f18; }
+.beam-body { stroke: #404c3d; }
+.beam-glint { stroke: #a8b69b; }
+
+#route { position: absolute; z-index: 1; top: 555px; left: 1647px; width: 967px; height: 1px; background: #9a9e83; transform-origin: 0 50%; }
+#inbox { left: 2160px; top: 126px; width: 1500px; height: 828px; overflow: hidden; }
+.inbox-head { height: 111px; font-size: 35px; }
+.inbox-brand { display: flex; align-items: center; gap: 12px; letter-spacing: -1.3px; }
+.inbox-brand img { width: 42px; height: 42px; }
+.inbox-company { margin-left: auto; color: #565c3f; font-size: 27px; }
+.inbox-body { position: absolute; inset: 111px 0 0; padding: 36px 42px; background: #f5f6ef; }
+.inbox-nav { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; font-size: 31px; color: var(--olive); }
+.ticket {
+  display: grid; grid-template-columns: 577px 1fr; gap: 41px;
+  min-height: 466px; padding: 38px; border-radius: 26px; background: white; border: 1px solid var(--line);
+}
+.ticket-photo { width: 577px; }
+.ticket-detail { display: grid; align-content: start; gap: 10px; color: var(--olive); }
+.ticket-channel { display: inline-flex; align-items: center; gap: 10px; color: #47644d; font-size: 23px; }
+.ticket-channel .whatsapp { width: 24px; height: 24px; }
+.ticket h1 { margin-bottom: 8px; white-space: nowrap; font-size: 59px; letter-spacing: -3.6px; }
+.ticket dl div { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 69px; border-top: 1px solid var(--line); }
+.ticket dt { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 26px; }
+.ticket dt .icon { width: 25px; height: 25px; }
+.ticket dd { font-size: 31px; letter-spacing: -.5px; }
+.status { justify-self: start; display: flex; align-items: center; gap: 12px; padding: 12px 21px; margin-top: 9px; border-radius: 35px; background: #edf1da; font-size: 28px; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: #66763d; }
+#close { display: grid; place-items: center; background: var(--olive); color: var(--paper); }
+.close-content { display: grid; justify-items: center; }
+.close-brand { display: flex; align-items: center; gap: 24px; font-size: 105px; letter-spacing: -6px; }
+.close-brand img { width: 112px; height: 112px; filter: brightness(0) invert(1); }
+.close-line { width: 61px; height: 1px; margin: 39px 0; background: var(--accent); }
+.close-content h1 { font-size: 49px; letter-spacing: -1.9px; }

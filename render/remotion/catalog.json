@@ -6,5 +6,7 @@
   {"id": "MayoraDemo20", "entry": "youtube/demo-20s/index.html", "width": 1920, "height": 1080, "duration": 20, "fps": 60},
   {"id": "MayoraTaller30", "entry": "youtube/demo-30s-taller/index.html", "width": 1920, "height": 1080, "duration": 30, "fps": 60},
   {"id": "MayoraTaller30V2", "entry": "youtube/demo-30s-taller-zelios/index.html", "width": 1920, "height": 1080, "duration": 30, "fps": 60},
-  {"id": "MayoraFlora40", "entry": "youtube/floristeria-40s/index.html", "width": 1920, "height": 1080, "duration": 40, "fps": 60}
+  {"id": "MayoraFlora40", "entry": "youtube/floristeria-40s/index.html", "width": 1920, "height": 1080, "duration": 40, "fps": 60},
+  {"id": "MayoraEstructuramos40", "entry": "youtube/estructuramos-40s/index.html", "width": 1920, "height": 1080, "duration": 40, "fps": 60},
+  {"id": "MayoraEstructuramos60", "entry": "youtube/estructuramos-voz/index.html", "width": 1920, "height": 1080, "duration": 60, "fps": 60}
 ]
