@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mayora · Un ramo para mamá</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="opening" class="scene">
+      <div class="intro-art">
+        <div class="flower corner-a"></div><div class="flower corner-b"></div>
+        <div class="flower corner-c"></div><div class="flower corner-d"></div>
+      </div>
+      <div class="composer">
+        <header class="shop"><div class="flower"></div>Flora <i></i><span class="whatsapp"></span>WhatsApp</header>
+        <div class="input">
+          <p><span id="typed">Quiero flores amarillas para mi mamá.</span><i class="caret"></i></p>
+          <span class="send"><svg viewBox="0 0 56 56"><path d="M8 8 50 28 8 48l7-20zm7 20h34"/></svg></span>
+        </div>
+        <svg class="pointer" viewBox="0 0 62 74" aria-hidden="true"><path d="M6 6 9 60 24 46 36 69 48 63 35 41 56 39Z"/></svg>
+      </div>
+    </section>
+    <section id="bridge" class="scene">
+      <div class="headline"><div><span>Mayora</span> <span>busca</span></div><div><span>en tu</span> <span>catálogo.</span></div></div>
+      <div class="flower title-bloom"></div>
+    </section>
+    <section id="catalog" class="scene">
+      <div class="catalog-intro">
+        <header><div class="flower"></div>Catálogo de Flora</header>
+        <div class="filter"><i></i>Amarillas<svg viewBox="0 0 32 32"><path d="m6 16 7 7L26 9"/></svg></div>
+      </div>
+      <div class="collection">
+        <div class="tile alt pink">
+          <div class="illustration"><div class="flower"></div><div class="flower"></div><div class="flower"></div></div>
+          <p>Gerberas rosas</p><small>$68.000</small>
+        </div>
+        <div class="tile match"><p>Tulipanes amarillos</p><small>$85.000</small><div class="selection"><svg viewBox="0 0 32 32"><path d="m6 16 7 7L26 9"/></svg></div></div>
+        <div class="tile alt lilac">
+          <div class="illustration"><div class="flower"></div><div class="flower"></div><div class="flower"></div></div>
+          <p>Dalias lilas</p><small>$72.000</small>
+        </div>
+      </div>
+    </section>
+    <section id="dialog" class="scene">
+      <div class="conversation">
+        <div class="response">
+          <div class="agent"><img src="../../reel/brand.svg" alt="">Agente de Mayora</div>
+          <p>Este ramo cuesta $85.000.<br>¿Le ponemos una tarjeta?</p>
+        </div>
+        <div class="customer">
+          <p>Sí, para mañana. Que diga<br><mark>“Mamá, gracias por tanto”.</mark></p>
+        </div>
+      </div>
+    </section>
+    <section id="orders" class="scene">
+      <div class="case">
+        <header><div class="flower"></div>Bandeja de Flora <span class="order-source"><i class="whatsapp"></i>WhatsApp</span></header>
+        <div class="details">
+          <div class="context"><img src="../../reel/brand.svg" alt="">Enviada por Mayora</div>
+          <h1>Tulipanes amarillos</h1>
+          <div class="price">$85.000</div>
+          <div class="row"><span>Entrega solicitada</span>Mañana</div>
+          <div class="row"><span>Tarjeta</span>“Mamá, gracias por tanto”</div>
+          <div class="status"><div><i></i>Por confirmar</div><p>Flora debe confirmar la entrega.</p></div>
+        </div>
+      </div>
+    </section>
+    <div id="photo">
+      <div class="bouquet"><img src="tulipanes.png" alt="Ramo de tulipanes amarillos con un lazo de seda"></div>
+      <div class="tag-wrap">
+        <div class="tag">
+          <i class="hole"></i>
+          <div class="inscription"><p>Mamá,</p><p>gracias por tanto.</p></div>
+          <div class="flower"></div>
+        </div>
+        <svg class="thread" viewBox="0 0 520 220" fill="none"><path d="M506 159C491 86 332 160 235 191C150 219 129 145 174 157C207 166 181 220 191 275Q194 305 212 328"/></svg>
+      </div>
+    </div>
+    <section id="outro" class="scene">
+      <div class="end-title">
+        <div class="brand"><img src="../../reel/brand.svg" alt="">Mayora</div>
+        <p>Conoce tu agente de ventas.</p>
+      </div>
+    </section>
+    <div class="flower wipe"></div>
+  </main>
+  <script src="../../render/vendor/gsap.min.js"></script>
+  <script src="timeline.js"></script>
+</body>
+</html>
